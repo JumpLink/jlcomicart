@@ -77,7 +77,7 @@ export const markOf = (p: Piece): Mark =>
 /** The brass sign on the lower rail. A red dot means sold, as in every gallery. */
 export function sign(p: Piece, nth: number, of: number): HTMLElement {
   const sold = isSold(p.lines)
-  const b = h('button', { class: 'sign', 'aria-haspopup': 'dialog', onclick: () => { openInfo(p, () => { b.classList.toggle('marked', isMarked(p.key)) }) } },
+  const b = h('button', { class: 'sign', 'aria-haspopup': 'dialog', title: p.title, onclick: () => { openInfo(p, () => { b.classList.toggle('marked', isMarked(p.key)) }) } },
     sold && h('i', { class: 'sold', role: 'img', 'aria-label': t(UI.sold) }),
     h('span', {}, p.title), of > 1 && h('small', {}, `${nth + 1}/${of}`), icon('info'))
   b.classList.toggle('marked', isMarked(p.key))

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Cut the frontal furniture paintings into tiles for the catalogue.
 
-Usage: furniture.py <folder with shelf.png cabinet.png frames.png wall.png wall-floor.png counter.png drawer.png easel.png>
+Usage: furniture.py <folder with shelf.png cabinet.png frames.png wall.png wall-floor.png counter.png drawer.png easel.png
+       table.png bookcase.png mantel.png desk.png>
 A shelf becomes <name>-row (one compartment, repeats downwards), -top (cornice) and -bay (a compartment
 without the side posts). The -n versions leave out the middle, for narrow screens.
 """
@@ -63,12 +64,15 @@ save(long, 'wall-long', 3600, 78)
 save(Image.open(SRC / 'counter.png').convert('RGB'), 'counter', 2200, 78)
 save(Image.open(SRC / 'drawer.png').convert('RGB'), 'drawer', 2000, 80)
 
-# The easel: painted on magenta, the sheet on its board becomes a hole.
-im = Image.open(SRC / 'easel.png').convert('RGB')
-r, g, b = im.split()
-pink = ImageChops.subtract(ImageChops.darker(r, b), g)  # how much of the backdrop is in a pixel
-alpha = pink.point(lambda v: 255 - max(0, min(255, (v - 30) * 2)))
-im = Image.merge('RGB', (ImageChops.subtract(r, pink), g, ImageChops.subtract(b, pink)))
+def key(im):
+    """Take a painting off its magenta backdrop: the picture without pink light, and what is left of it as a mask."""
+    r, g, b = im.split()
+    pink = ImageChops.subtract(ImageChops.darker(r, b), g)  # how much of the backdrop is in a pixel
+    alpha = pink.point(lambda v: 255 - max(0, min(255, (v - 30) * 2)))
+    return Image.merge('RGB', (ImageChops.subtract(r, pink), g, ImageChops.subtract(b, pink))), alpha
+
+# The easel: the sheet on its board becomes a hole.
+im, alpha = key(Image.open(SRC / 'easel.png').convert('RGB'))
 grey = im.convert('L').point(lambda v: 255 if v > 196 else 0)
 ImageDraw.floodfill(grey, (im.width // 2, int(im.height * .45)), 128)
 sheet = grey.point(lambda v: 255 if v == 128 else 0).filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.MinFilter(9))
@@ -76,3 +80,36 @@ im.putalpha(ImageChops.subtract(alpha, sheet))
 box = alpha.point(lambda v: 255 if v > 128 else 0).getbbox(); im = im.crop(box); s = sheet.crop(box).getbbox()
 print('easel', im.size, 'sheet inset %: top', *(round(v, 2) for v in (100 * s[1] / im.height, 100 - 100 * s[2] / im.width, 100 - 100 * s[3] / im.height, 100 * s[0] / im.width)))
 save(im, 'easel', 1300, 86)
+
+# The round table.
+im, alpha = key(Image.open(SRC / 'table.png').convert('RGB'))
+im.putalpha(alpha); im = im.crop(alpha.point(lambda v: 255 if v > 128 else 0).getbbox())
+print('table', im.size); save(im, 'table', 1200, 86)
+
+# The bookcase: cornice with its consoles, one compartment, and the base with doors. Measured on a 1200 px preview.
+im, alpha = key(Image.open(SRC / 'bookcase.png').convert('RGB')); u = im.width / 1200
+im.putalpha(alpha)
+box = lambda x0, y0, x1, y1: tuple(round(v * u) for v in (x0, y0, x1, y1))
+crown = im.crop(box(110, 60, 1090, 212))
+crown.paste((0, 0, 0, 0), box(191 - 110, 151 - 60, 1010 - 110, 212 - 60))
+row = im.crop(box(147, 316, 1053, 460)).convert('RGB')
+base = im.crop(box(136, 612, 1064, 849))
+def pair(im, left, right, blend=0):
+    """Only the outer bays, for narrow screens."""
+    l, r = im.crop((0, 0, round(left * u), im.height)), im.crop((im.width - round(right * u), 0, im.width, im.height))
+    out = Image.new(im.mode, (l.width + r.width, im.height)); out.paste(l, (0, 0)); out.paste(r, (l.width, 0))
+    if blend:  # the mouldings run through, their paint must not jump
+        w = round(blend * u); x = l.width - w // 2
+        a, b = im.crop((x, 0, x + w, im.height)), im.crop((im.width - r.width - w // 2, 0, im.width - r.width - w // 2 + w, im.height))
+        out.paste(Image.composite(b, a, Image.linear_gradient('L').rotate(90).resize((w, im.height))), (x, 0))
+    return out
+for part, name, edge in ((crown, 'top', 37), (row, 'row', 0), (base, 'base', 11)):
+    save(part, f'bookcase-{name}', 2000, 84); n = pair(part, 323 + edge, 323 + edge, 120 if name == 'top' else 0); save(n, f'bookcase-{name}-n', 1000, 84)
+    print('bookcase', name, part.size, n.size)
+
+# The mantelpiece goes on and on, the desk is seen from above.
+im = Image.open(SRC / 'mantel.png').convert('RGB'); w, hh = im.size
+im = im.crop((round(w * .026), 0, round(w * .974), round(hh * .847)))
+long = Image.new('RGB', (im.width * 2, im.height)); long.paste(im, (0, 0)); long.paste(ImageOps.mirror(im), (im.width, 0))
+print('mantel', im.size); save(long, 'mantel', 3600, 78)
+save(Image.open(SRC / 'desk.png').convert('RGB'), 'desk', 2200, 80)

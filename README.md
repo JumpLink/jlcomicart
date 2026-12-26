@@ -23,7 +23,8 @@ Jeder Push auf `main` veröffentlicht die Seite über GitHub Actions.
 | `src/catalog.ts` | Regale, Blätter, Suche, Merkliste |
 | `src/walk.ts` | die Wand, an der man von Bild zu Bild geht |
 | `src/label.ts` | Messingschild am Rahmen und die Karte mit den Angaben |
-| `src/places.ts` | worauf eine Seite gezeigt wird (Regal, Vitrine, Rahmen, Staffelei, Schublade, Tresen) und welcher Rahmen zu welchem Werk gehört |
+| `src/alive.ts` | was sich in den Räumen bewegt: Feuer, Lampen, Katze, Rauch, die Uhr (Stellen in Prozent des Bildes) |
+| `src/places.ts` | worauf eine Seite gezeigt wird (Regal, Bücherschrank, Vitrine, Rahmen, Staffelei, Kaminsims, Tisch, Schreibtisch, Schublade, Tresen) und welcher Rahmen zu welchem Werk gehört |
 | `src/viewer.ts` | Lupe mit Pinch-Zoom |
 | `public/data`, `public/img`, `src/data/index.json` | erzeugt von `tools/import.py` aus den Seiten der alten Website |
 | `public/scene`, `public/place` | Räume und Möbel, mit einem Bildgenerator erstellt, zugeschnitten von `tools/scenes.py` und `tools/furniture.py`. Die Rahmen sind ausgeschnitten, die Werke liegen dahinter |

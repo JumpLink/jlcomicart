@@ -2,19 +2,19 @@ import type { Cat, Entry } from './data'
 import { SCENES } from './scenes'
 
 /** What a catalogue page is shown on: the thing in the room it was opened from, seen from the front. */
-export type Place = 'shelf' | 'bookcase' | 'cabinet' | 'wall' | 'posters' | 'drawer' | 'counter'
+export type Place = 'shelf' | 'bookcase' | 'cabinet' | 'wall' | 'posters' | 'drawer' | 'counter' | 'mantel' | 'table' | 'desk'
 export type Frame = 'gold' | 'carved' | 'walnut' | 'easel'
 
-const OVERVIEW: Record<Cat, Place> = { comics: 'shelf', books: 'bookcase', figures: 'cabinet', originals: 'drawer', prints: 'wall', barks: 'counter', offers: 'counter', legal: 'counter' }
+const OVERVIEW: Record<Cat, Place> = { comics: 'shelf', books: 'bookcase', figures: 'cabinet', originals: 'drawer', prints: 'wall', barks: 'desk', offers: 'counter', legal: 'counter' }
 const SHEET: Record<Cat, Place> = { ...OVERVIEW, originals: 'wall', barks: 'wall' }
 const SPECIAL: Record<string, Place> = {
   poster: 'posters', barkspostermain: 'posters',
-  barksporzellanfiguren: 'cabinet', barksbronzefiguren: 'cabinet', barksspecialsmain: 'cabinet',
+  barksporzellanfiguren: 'mantel', barksbronzefiguren: 'table', barksspecialsmain: 'cabinet',
   barkscomicsmain: 'bookcase', barksstudiomain: 'bookcase', barksfaksimilesmain: 'bookcase',
-  barksportfoliosmain: 'counter', barksbiomain: 'wall',
+  barksportfoliosmain: 'desk', barksbiomain: 'wall',
 }
-/** On a wall one walks along; at everything else one stands and looks. */
-export const isWall = (p: Place): boolean => p === 'wall' || p === 'posters'
+/** One walks along a wall, the mantelpiece and the tables; at everything else one stands and looks. */
+export const isWall = (p: Place): boolean => ['wall', 'posters', 'mantel', 'table'].includes(p)
 export const overviewPlace = (cat: Cat): Place => OVERVIEW[cat]
 export const sheetPlace = (entry: Entry, cat: Cat): Place => SPECIAL[entry.id] ?? (entry.parent && SPECIAL[entry.parent]) ?? SHEET[cat]
 

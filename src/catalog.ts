@@ -1,7 +1,7 @@
 import { find, full, INDEX, isImg, loadPage, loadSearch, thumb, type Block, type Card, type Cat, type Entry, type Img } from './data'
 import { h, icon } from './dom'
 import { getLang, t, UI, type Text } from './i18n'
-import { big, details, headOf, line, markButton, paragraphs, sign, type Piece } from './label'
+import { big, details, headOf, line, markButton, markOf, paragraphs, sign, type Piece } from './label'
 import { marks, toggleMark } from './marks'
 import { frameOf, HANGING, isWall, overviewPlace, sheetPlace, type Place } from './places'
 import { Walk } from './walk'
@@ -42,8 +42,8 @@ const hash = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >
 const placeholder = (title: string) =>
   h('span', { class: 'cover blank', style: `--ink:${INKS[hash(title) % INKS.length]}` }, h('b', {}, title), h('i', {}, 'J.L.'))
 
-const picture = (i: Img, alt: string, big = false) =>
-  h('img', { src: big ? full(i.src) : thumb(i), width: i.w, height: i.h, alt, loading: 'lazy', decoding: 'async' })
+const picture = (i: Img, alt: string) =>
+  h('img', { src: thumb(i), width: i.w, height: i.h, alt, loading: 'lazy', decoding: 'async' })
 
 export function overview(cat: Cat): HTMLElement {
   const c = CATS[cat]
@@ -66,8 +66,6 @@ const framed = (inner: HTMLElement, frame: string) => h('span', { class: `frame 
 
 const pictures = (blocks: Block[]): Img[] => blocks.flatMap((b) => ('cards' in b ? b.cards.flatMap((c) => c.img.filter(isImg)) : []))
 const size = (i: Img) => Math.max(i.w, i.h)
-/** One or two pieces, or a few of which one has a long story: each gets the full width. */
-const roomy = (cards: Card[]) => cards.length < 3 || (cards.length < 7 && cards.some((c) => c.text.join('').length > 700))
 
 /** On the wall the work itself leads: pictures without words join the piece before them, the largest comes first. */
 function hang(blocks: Block[], id: string): Block[] {
@@ -97,24 +95,32 @@ async function pageOf(id: string): Promise<{ blocks: Block[]; place: Place }> {
 
 interface Context { id: string; title: string; place: Place; at: number; k: number; originals: boolean }
 
-function card(c: Card, ctx: Context, wide: boolean, extra?: HTMLElement): HTMLElement {
-  const { id, title, place } = ctx
-  const shots = c.img.map((i) => isImg(i)
-    ? h('a', { class: 'shot', href: `#/blatt/${id}/${++ctx.at}`, 'aria-label': t(UI.look) }, picture(i, c.text[0] ?? title, wide))
-    : h('div', { class: 'missing note' }, t(UI.noImage)))
+interface Shot { piece: Piece; i: Img | { missing: 1 }; at?: number; nth: number; of: number }
+
+/** A card of the old page as a work with its pictures. */
+function shotsOf(c: Card, ctx: Context, about: string[]): { piece: Piece; shots: Shot[] } {
+  const { id, title } = ctx
   const head = headOf(c.text)
-  const more = moreOf(c)
-  const img = c.img.find(isImg)
-  const k = ctx.k++
-  return h('article', { class: wide ? 'card wide' : 'card' },
-    shots.length > 0 && h('div', { class: `shots bay-${place}` }, ...shots),
-    (c.text.length > 0 || more || extra) && h('div', { class: 'words note' },
-      head && h('h3', {}, head),
-      ...details(head ? c.text.slice(1) : c.text),
-      h('div', { class: 'row' },
-        more && h('a', { class: 'more', href: `#/blatt/${more}` }, find(more)?.entry.title ?? ''),
-        c.text.length > 0 && markButton({ key: `${id}:${k}`, title, detail: c.text.slice(0, 3).join(', '), img: img && thumb(img), page: id })),
-      extra))
+  const piece: Piece = { page: id, key: `${id}:${ctx.k++}`, title: head ?? title, artist: title, lines: head ? c.text.slice(1) : c.text, about, img: c.img.find(isImg), more: moreOf(c) }
+  return { piece, shots: c.img.map((i, nth) => ({ piece, i, at: isImg(i) ? ctx.at++ : undefined, nth, of: c.img.length })) }
+}
+const signOf = ({ piece, at, nth, of }: Shot) => sign({ ...piece, get about() { return piece.about }, at }, nth, of)
+const lookAt = ({ piece, at }: Shot, face: HTMLElement) => at === undefined ? face
+  : h('a', { class: 'shot', href: `#/blatt/${piece.page}/${at + 1}`, 'aria-label': `${t(UI.look)}: ${piece.title}` }, face)
+
+/** Things standing on the furniture they were taken from, each with its sign on the board. */
+const goods = (place: Place, shots: Shot[], extra = '') =>
+  h('ul', { class: `all goods on-${place} ${extra}` }, ...shots.map((s) => h('li', { 'data-at': s.at },
+    lookAt(s, h('span', { class: 'cover' }, isImg(s.i) ? big(s.i, s.piece.title) : h('span', { class: 'missing note' }, t(UI.noImage)))), signOf(s))))
+
+/** A single cover with its stock list, which is what one came for and so stays in sight. */
+function stockCard(c: Card, ctx: Context, rows: string[][]): HTMLElement {
+  const { piece, shots } = shotsOf(c, ctx, [])
+  return h('article', { class: 'card' },
+    shots.length > 0 && goods(ctx.place, shots, 'one'),
+    h('div', { class: 'words note' }, h('h3', {}, piece.title), ...details(piece.lines),
+      h('div', { class: 'row' }, piece.more && h('a', { class: 'more', href: `#/blatt/${piece.more}` }, find(piece.more)?.entry.title ?? ''), markButton(markOf(piece))),
+      table(rows)))
 }
 const moreOf = (c: Card) => c.img.filter(isImg).find((i) => i.more && find(i.more))?.more
 
@@ -129,6 +135,8 @@ function gallery(blocks: Block[], ctx: Context): HTMLElement[] {
   const works = blocks.some((b) => 'cards' in b)
   let about: string[] = []
   let used = false
+  /** One came to see the works: words that open the page wait behind the first of them. */
+  let intro: HTMLElement[] = []
   for (const b of blocks) {
     if ('rows' in b) stops.push(notice(true, table(b.rows)))
     else if ('text' in b) {
@@ -137,28 +145,28 @@ function gallery(blocks: Block[], ctx: Context): HTMLElement[] {
       if (used) about = []
       used = false
       if (works && lines.join('').length < 170) about = [...about, ...lines]
-      else stops.push(notice(false, ...paragraphs(lines).map((l) => h('p', {}, ...line(l)))))
+      else (works && !stops.length ? intro : stops).push(notice(false, ...paragraphs(lines).map((l) => h('p', {}, ...line(l)))))
     } else {
       used = true
       for (const c of b.cards) {
-        const head = headOf(c.text)
-        const piece: Piece = { page: id, key: `${id}:${ctx.k++}`, title: head ?? title, artist: title, lines: head ? c.text.slice(1) : c.text, about, img: c.img.find(isImg), more: moreOf(c) }
+        const { piece, shots } = shotsOf(c, ctx, about)
         pieces.push(piece)
-        c.img.forEach((i, nth) => {
-          const at = isImg(i) ? ctx.at++ : undefined
+        for (const s of shots) {
+          const { i, at, nth } = s
           // Among the originals, small pictures show the printed comic, not a work of art.
           const hangs = place === 'wall' && (!isImg(i) || (nth === 0 || !ctx.originals) && (!ctx.originals || at === 0 || size(i) > 560))
           const own = frameOf(id)
           // The easel holds one sheet; what else belongs to it hangs beside it.
           const frame = own === 'easel' && at !== 0 ? 'walnut' : own
           const pic = isImg(i) ? big(i, piece.title) : h('span', { class: 'missing' }, t(UI.noImage))
-          const face = hangs ? framed(pic, frame) : h('span', { class: 'pinned' }, pic)
-          stops.push(h('div', { class: 'hang', 'data-at': at }, h('div', { class: hangs && frame === 'easel' ? 'piece stands' : 'piece' },
-            at === undefined ? face : h('a', { class: 'shot', href: `#/blatt/${id}/${at + 1}`, 'aria-label': `${t(UI.look)}: ${piece.title}` }, face),
-            sign({ ...piece, get about() { return piece.about }, at }, nth, c.img.length))))
-        })
+          const face = hangs ? framed(pic, frame) : h('span', { class: place === 'wall' || place === 'posters' ? 'pinned' : 'set' }, pic)
+          stops.push(h('div', { class: 'hang', 'data-at': at },
+            h('div', { class: hangs && frame === 'easel' ? 'piece stands' : 'piece' }, lookAt(s, face), signOf(s))))
+        }
         // A life story is for reading, not for a small sign.
-        if (!c.img.length || c.text.join('').length > 1500) stops.push(notice(false, ...(head ? [h('h3', {}, head)] : []), ...details(piece.lines)))
+        if (!c.img.length || c.text.join('').length > 1500) stops.push(notice(false, h('h3', {}, piece.title), ...details(piece.lines)))
+        stops.push(...intro)
+        intro = []
       }
     }
   }
@@ -194,22 +202,34 @@ export async function sheet(id: string): Promise<HTMLElement> {
     return new Walk(stops, title, up || undefined).el
   }
   const parts: HTMLElement[] = []
+  // Here too the goods come first and a long introduction after them.
+  let intro: HTMLElement[] = []
   for (let n = 0; n < blocks.length; n++) {
     const b = blocks[n]
     if ('cards' in b) {
       const next = blocks[n + 1]
       // A single cover followed by its stock list: they belong side by side.
-      const stock = b.cards.length === 1 && next && 'rows' in next ? next : undefined
-      if (stock) n++
-      const wide = !!stock || roomy(b.cards)
-      parts.push(h('div', { class: 'cards' }, ...b.cards.map((c) => card(c, ctx, wide && (c.text.length > 0 || !!stock), stock && table(stock.rows)))))
+      if (b.cards.length === 1 && next && 'rows' in next) {
+        parts.push(stockCard(b.cards[0], ctx, next.rows), ...intro)
+        intro = []
+        n++
+        continue
+      }
+      const works = b.cards.map((c) => shotsOf(c, ctx, []))
+      const shots = works.flatMap((w) => w.shots)
+      if (shots.length) parts.push(goods(place, shots))
+      // A long story is for reading, not for a small sign.
+      for (const { piece, shots: own } of works) if (!own.length || piece.lines.join('').length > 1500) parts.push(h('div', { class: 'prose note' }, h('h3', {}, piece.title), ...details(piece.lines)))
+      parts.push(...intro)
+      intro = []
     } else if ('rows' in b) parts.push(h('div', { class: 'note' }, table(b.rows)))
     else {
       const lines = ownLines(b.text, title)
-      if (lines.length) parts.push(h('div', { class: 'prose note' }, ...paragraphs(lines).map((l) => h('p', {}, ...line(l)))))
+      const long = !parts.length && lines.join('').length > 300 && blocks.some((x) => 'cards' in x)
+      if (lines.length) (long ? intro : parts).push(h('div', { class: 'prose note' }, ...paragraphs(lines).map((l) => h('p', {}, ...line(l)))))
     }
   }
-  const el = h('div', { class: `sheet-flow ${legal ? 'legal' : ''} ${ctx.originals ? 'large' : ''}` }, ...parts)
+  const el = h('div', { class: `sheet-flow ${legal ? 'legal' : ''}` }, ...parts)
   if (legal) {
     el.prepend(h('p', { class: 'note' }, getLang() === 'de'
       ? 'Dies ist eine Vorschau des neuen Auftritts. Sie liegt bei GitHub Pages; beim Aufruf verarbeitet GitHub Ihre IP-Adresse. Merkliste, Sprache und Ton merkt sich nur Ihr eigenes Gerät. Die folgenden Texte stammen unverändert von www.jlcomicart.de.'

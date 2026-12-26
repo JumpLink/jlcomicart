@@ -30,6 +30,8 @@ const broken = (page) => page.evaluate(() => [...document.images].filter((i) => 
 /** Pictures on the wall that are cut off by it, or hang without a sign. */
 const cut = (page) => page.evaluate(() => {
   const s = document.querySelector('.strip')?.getBoundingClientRect()
+  const loose = [...document.querySelectorAll('.goods li')].filter((l) => { const r = l.getBoundingClientRect(), g = l.querySelector('.sign')?.getBoundingClientRect(), i = l.querySelector('.cover')?.getBoundingClientRect(); return !g || g.width > r.width + 1 || i.height < 40 || i.top < r.top - 9 }).length
+  if (loose) return loose
   return s ? [...document.querySelectorAll('.piece')].filter((p) => { const r = p.getBoundingClientRect(); return r.top < s.top || r.bottom + 10 > s.bottom || r.width > s.width || r.width < 60 || !p.querySelector('.sign') }).length : 0
 })
 const wide = (page) => page.evaluate(() => document.querySelector('.panel')?.scrollWidth > innerWidth + 1)
@@ -93,6 +95,10 @@ async function tour(name, options) {
   await page.goto(`${base}#/suche`); await page.locator('input[type=search]').fill('popeye'); await page.waitForTimeout(900); await shot('11-suche')
   check((await page.locator('.hits li').count()) > 2, `${name}: search finds nothing`)
   await page.goto(`${base}#/barks`); await page.waitForTimeout(1200); await shot('12-barks')
+  const fire = await page.locator('.painting').boundingBox()
+  const clip = { x: fire.x + fire.width * .47, y: fire.y + fire.height * .64, width: fire.width * .055, height: fire.height * .1 }
+  const one = await page.screenshot({ clip }); await page.waitForTimeout(400)
+  check(!one.equals(await page.screenshot({ clip })), `${name}: the fire does not burn`)
   if (options.hasTouch) {
     const small = await page.evaluate(() => [...document.querySelectorAll('.spot,.bar button')].filter((b) => { const s = getComputedStyle(b, '::after'); const r = b.getBoundingClientRect(); return Math.max(r.width, parseFloat(s.width) || 0) < 44 || Math.max(r.height, parseFloat(s.height) || 0) < 44 }).map((b) => b.getAttribute('aria-label')))
     check(!small.length, `${name}: too small for a finger: ${small}`)
@@ -104,7 +110,7 @@ async function tour(name, options) {
 /** One picture of every kind of place in the catalogue. */
 async function places(name, options) {
   const { page, shot } = await open(name, options)
-  for (const hash of ['regal/comics', 'regal/books', 'regal/figures', 'regal/originals', 'regal/prints', 'regal/barks', 'blatt/wvanhorn', 'blatt/divsigndrucke', 'blatt/marvel', 'blatt/comicfiguren', 'blatt/barksarlithoshauptseite', 'blatt/poster', 'blatt/romanoa', 'blatt/kontaktmain', 'blatt/oartbudsagendorf']) {
+  for (const hash of ['regal/comics', 'regal/books', 'regal/figures', 'regal/originals', 'regal/prints', 'regal/barks', 'blatt/wvanhorn', 'blatt/divsigndrucke', 'blatt/marvel', 'blatt/comicfiguren', 'blatt/barksarlithoshauptseite', 'blatt/poster', 'blatt/romanoa', 'blatt/kontaktmain', 'blatt/oartbudsagendorf', 'blatt/barkscomicsmain', 'blatt/barksporzellanfiguren', 'blatt/barksbronzefiguren', 'blatt/barksportfoliosmain', 'blatt/batman']) {
     await page.evaluate((x) => { location.hash = `#/${x}` }, hash)
     await page.waitForTimeout(650)
     if (await wide(page)) problems.push(`${name} ${hash}: scrolls sideways`)

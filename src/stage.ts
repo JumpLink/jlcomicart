@@ -1,3 +1,4 @@
+import { Alive } from './alive'
 import { h, icon, quadMatrix } from './dom'
 import { t, UI } from './i18n'
 import { SCENES, type Hotspot, type Quad, type SceneId } from './scenes'
@@ -17,6 +18,7 @@ export class Stage {
   private sentence = h('p', { class: 'sentence', 'aria-hidden': 'true' })
   private placed: { el: HTMLElement; quad: Quad; w: number; h: number }[] = []
   private current?: SceneId
+  private alive = new Alive(() => this.el.inert)
   private busy = Promise.resolve()
 
   constructor(private readonly act: (spot: Hotspot) => void) {
@@ -68,7 +70,7 @@ export class Stage {
     this.placed = []
     this.backdrop.style.backgroundImage = `url(./scene/${scene.image}-s.webp)`
     this.say('')
-    const parts: HTMLElement[] = []
+    const parts: (HTMLElement | SVGSVGElement)[] = []
     for (const spot of scene.hotspots) {
       if (spot.art) {
         const { src: art, quad, bare } = spot.art
@@ -79,7 +81,8 @@ export class Stage {
       }
     }
     // The frames of the painting are cut out: the art lies behind it and always fits.
-    parts.push(h('img', { class: 'painting', src, alt: t(scene.title), draggable: 'false' }))
+    const painting = h('img', { class: 'painting', src, alt: t(scene.title), draggable: 'false' })
+    parts.push(painting, ...this.alive.room(this.current, painting))
     for (const g of scene.glows) parts.push(h('i', { class: g.fire ? 'glow fire' : 'glow', style: `left:${g.x}%;top:${g.y}%;width:${g.r}%` }))
     if (scene.chalk) {
       const el = h('div', { class: 'chalk', 'aria-hidden': 'true' }, t(scene.chalk.text))
@@ -138,6 +141,7 @@ export class Stage {
       p.el.style.height = `${p.h}px`
       p.el.style.transform = quadMatrix(p.w, p.h, p.quad.map(([x, y]) => [(x / 100) * width, (y / 100) * height] as const))
     }
+    this.alive.resize()
     this.edges()
   }
 
