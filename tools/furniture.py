@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cut the frontal furniture paintings into tiles for the catalogue.
 
-Usage: furniture.py <folder with shelf.png cabinet.png frames.png wall.png counter.png drawer.png easel.png>
+Usage: furniture.py <folder with shelf.png cabinet.png frames.png wall.png wall-floor.png counter.png drawer.png easel.png>
 A shelf becomes <name>-row (one compartment, repeats downwards), -top (cornice) and -bay (a compartment
 without the side posts). The -n versions leave out the middle, for narrow screens.
 """
@@ -56,6 +56,7 @@ for name, (x0, x1) in zip(('gold', 'carved', 'walnut'), [r for r in runs if r[1]
 
 wall = Image.open(SRC / 'wall.png').convert('RGB')
 save(wall, 'wall', 2200, 78)
+wall = Image.open(SRC / 'wall-floor.png').convert('RGB')
 # Beside its mirror image the wall goes on without a seam.
 long = Image.new('RGB', (wall.width * 2, wall.height)); long.paste(wall, (0, 0)); long.paste(ImageOps.mirror(wall), (wall.width, 0))
 save(long, 'wall-long', 3600, 78)

@@ -217,8 +217,8 @@ td { font-variant-numeric: tabular-nums; }
 .walk { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; color: var(--paper); }
 .strip { container-type: size; position: relative; overflow: auto hidden; scroll-snap-type: x proximity; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--brass) var(--wood-deep); }
 .strip:focus-visible { outline-offset: -3px; }
-.track { display: flex; align-items: center; gap: clamp(44px, 6cqw, 110px); width: max-content; min-width: 100%; height: 100%; padding-inline: clamp(44px, 7cqw, 130px); justify-content: safe center; background: url(/place/wall-long.webp) 0 0 / auto 116% repeat-x; }
-.hang { --rail: clamp(20px, 2.4vw, 32px); --mat: clamp(10px, 1.8vw, 24px); --edge: calc(var(--rail) * 1.88 + var(--mat) * 2); --tall: calc(100cqh - var(--edge) - 74px); --broad: min(100cqw - var(--edge) - 28px, max(340px, 44cqw)); position: relative; flex: none; display: grid; place-items: center; scroll-snap-align: center; padding-bottom: 14px; }
+.track { display: flex; align-items: center; gap: clamp(44px, 6cqw, 110px); width: max-content; min-width: 100%; height: 100%; padding-inline: clamp(44px, 7cqw, 130px); justify-content: safe center; background: url(/place/wall-long.webp) 0 100% / auto 100% repeat-x; }
+.hang { --rail: clamp(20px, 2.4vw, 32px); --mat: clamp(10px, 1.8vw, 24px); --edge: calc(var(--rail) * 1.88 + var(--mat) * 2); --floor: 13cqh; --tall: calc(100cqh - var(--floor) - var(--edge) - 62px); --broad: min(100cqw - var(--edge) - 28px, max(340px, 44cqw)); position: relative; flex: none; display: grid; place-items: center; scroll-snap-align: center; padding-bottom: calc(var(--floor) + 8px); }
 .piece { position: relative; display: block; width: fit-content; text-decoration: none; }
 .hang .shot { max-width: none; }
 .hang .shot:hover { translate: none; }
@@ -238,6 +238,10 @@ td { font-variant-numeric: tabular-nums; }
 .sign.marked::before { content: ''; position: absolute; right: 26px; top: -7px; width: 12px; height: 20px; background: var(--red); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); }
 .sold { width: 13px; height: 13px; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f0776a, #b3261b 55%); box-shadow: 0 1px 2px rgb(0 0 0 / .5); }
 .stands .sign { bottom: 27%; }
+/* The easel stands on the boards, a little in front of the wall. */
+.hang:has(.stands) { align-self: end; padding-bottom: 5cqh; }
+.stands::before { content: ''; position: absolute; left: 9%; right: 7%; bottom: -1.6%; height: 5%; background: radial-gradient(closest-side, rgb(18 8 2 / .62), transparent); }
+.stands .frame { filter: none; }
 .notice .note { width: min(480px, 100cqw - 40px); max-height: calc(100cqh - 56px); overflow-y: auto; overscroll-behavior: contain; }
 .notice.broad .note { width: min(max-content, 100cqw - 40px); max-width: min(720px, 100cqw - 40px); }
 .notice p + p { margin-top: 8px; }
@@ -254,7 +258,7 @@ td { font-variant-numeric: tabular-nums; }
 }
 @container (max-height: 360px) {
   .track { gap: 64px; }
-  .hang { --rail: 14px; --mat: 6px; --tall: calc(100cqh - var(--edge) - 48px); }
+  .hang { --rail: 14px; --mat: 6px; --floor: 6cqh; --tall: calc(100cqh - var(--floor) - var(--edge) - 44px); }
   .sign { font-size: 1rem; min-height: 32px; }
 }
 @media (max-height: 480px) { .along .head, .walk .viewer-foot { padding-block: 2px; min-height: 0; } .along .head h1 { font-size: 1.375rem; } }
