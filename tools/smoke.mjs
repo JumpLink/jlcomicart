@@ -27,6 +27,11 @@ async function open(name, options) {
   return { page, shot, at }
 }
 const broken = (page) => page.evaluate(() => [...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src))
+/** Pictures on the wall that are cut off by it, or hang without a sign. */
+const cut = (page) => page.evaluate(() => {
+  const s = document.querySelector('.strip')?.getBoundingClientRect()
+  return s ? [...document.querySelectorAll('.piece')].filter((p) => { const r = p.getBoundingClientRect(); return r.top < s.top || r.bottom + 10 > s.bottom || r.width > s.width || r.width < 60 || !p.querySelector('.sign') }).length : 0
+})
 const wide = (page) => page.evaluate(() => document.querySelector('.panel')?.scrollWidth > innerWidth + 1)
 
 async function tour(name, options) {
@@ -51,7 +56,20 @@ async function tour(name, options) {
   const flat = await page.evaluate(() => [...document.querySelectorAll('.art img')].filter((i) => i.offsetWidth < 100 || i.offsetHeight < 100).map((i) => i.src))
   check(!flat.length, `${name}: art without size: ${flat}`)
   await press('Don Rosa ansehen'); await at('#/blatt/oartdonrosa'); await page.waitForSelector('.shot img'); await page.waitForTimeout(500); await shot('7-donrosa')
-  await page.locator('.card .take').first().click()
+  await page.locator('.sign').first().click(); await page.waitForTimeout(350); await shot('7-schild')
+  await page.locator('.info .take').click(); await page.keyboard.press('Escape'); await page.waitForTimeout(100)
+  check(!(await page.locator('dialog').count()) && page.url().endsWith('oartdonrosa'), `${name}: Escape does not close the card alone`)
+  const left = () => page.evaluate(() => document.querySelector('.strip').scrollLeft)
+  await page.getByRole('button', { name: 'Nächstes Bild' }).click(); await page.waitForTimeout(700)
+  check((await left()) > 100, `${name}: the wall does not move`)
+  await shot('7-weiter')
+  await page.keyboard.press('ArrowLeft'); await page.waitForTimeout(700)
+  check((await left()) < 5, `${name}: the arrow key does not walk back`)
+  if (!options.hasTouch) {
+    await page.mouse.move(700, 450); await page.mouse.wheel(0, 100); await page.waitForTimeout(700)
+    check((await left()) > 100, `${name}: the wheel does not walk`)
+    await page.keyboard.press('ArrowLeft'); await page.waitForTimeout(700)
+  }
   await page.locator('.shot').first().click(); await at('#/blatt/oartdonrosa/1'); await page.waitForTimeout(700); await shot('8-lupe')
   const scale = () => page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('.sheet')).transform).a)
   const box = await page.locator('.desk').boundingBox()
@@ -64,11 +82,12 @@ async function tour(name, options) {
   await page.waitForTimeout(200)
   check((await scale()) > 1.5, `${name}: zoom does not work (${await scale()})`)
   await shot('9-zoom')
-  await page.getByRole('button', { name: 'Nächstes Bild' }).click(); await at('#/blatt/oartdonrosa/2')
+  await page.locator('.viewer').getByRole('button', { name: 'Nächstes Bild' }).click(); await at('#/blatt/oartdonrosa/2')
   await page.keyboard.press('Escape'); await at('#/blatt/oartdonrosa')
+  check((await left()) > 100, `${name}: the wall does not follow the viewer`)
   await page.keyboard.press('Escape'); await at('#/galerie')
-  await page.goto(`${base}#/tasche`); await page.waitForTimeout(400); await shot('10-tasche')
-  check((await page.locator('.hits li').count()) === 1, `${name}: bag is empty`)
+  await page.goto(`${base}#/merkliste`); await page.waitForTimeout(400); await shot('10-merkliste')
+  check((await page.locator('.hits li').count()) === 1, `${name}: list is empty`)
   check(decodeURIComponent(await page.locator('.big').getAttribute('href')).includes('Don Rosa'), `${name}: mail lacks the item`)
   await page.goto(`${base}#/suche`); await page.locator('input[type=search]').fill('popeye'); await page.waitForTimeout(900); await shot('11-suche')
   check((await page.locator('.hits li').count()) > 2, `${name}: search finds nothing`)
@@ -88,6 +107,7 @@ async function places(name, options) {
     await page.evaluate((x) => { location.hash = `#/${x}` }, hash)
     await page.waitForTimeout(650)
     if (await wide(page)) problems.push(`${name} ${hash}: scrolls sideways`)
+    if (await cut(page)) problems.push(`${name} ${hash}: pictures cut off`)
     await shot(`ort-${hash.replace('/', '-')}`)
   }
   await page.context().close()
@@ -98,10 +118,11 @@ async function sheets(ids) {
   const { page } = await open('sheets', { viewport: { width: 390, height: 844 } })
   for (const id of ids) {
     await page.evaluate((x) => { location.hash = `#/blatt/${x}` }, id)
-    await page.waitForSelector('.sheet-flow', { timeout: 5000 }).catch(() => problems.push(`${id}: no sheet`))
+    await page.waitForSelector('.sheet-flow, .walk', { timeout: 5000 }).catch(() => problems.push(`${id}: no sheet`))
     await page.waitForTimeout(110)
-    if (!(await page.locator('.sheet-flow').innerText().catch(() => '')).trim()) problems.push(`${id}: empty`)
+    if (!(await page.locator('.sheet-flow, .walk').innerText().catch(() => '')).trim()) problems.push(`${id}: empty`)
     if (await wide(page)) problems.push(`${id}: scrolls sideways`)
+    if (await cut(page)) problems.push(`${id}: pictures cut off`)
     for (const b of await broken(page)) problems.push(`${id}: broken picture ${b}`)
   }
   await page.context().close()

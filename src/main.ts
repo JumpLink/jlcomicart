@@ -2,17 +2,18 @@ import '@fontsource/im-fell-dw-pica/400.css'
 import '@fontsource/alegreya-sans/400.css'
 import '@fontsource/alegreya-sans/700.css'
 import './style.css'
-import { bagItems, onBag } from './bag'
-import { bagPanel, CATS, imagesOf, overview, searchPanel, sheet } from './catalog'
+import { CATS, imagesOf, marksPanel, overview, searchPanel, sheet, takeGoal } from './catalog'
 import { find, INDEX, type Cat } from './data'
 import { h, icon } from './dom'
 import { getLang, setLang, t, UI } from './i18n'
-import { overviewPlace, sheetPlace } from './places'
+import { marks, onMarks } from './marks'
+import { isWall, overviewPlace, sheetPlace, type Place } from './places'
 import { SCENES, type Hotspot, type SceneId } from './scenes'
 import { bell, soundOn, toggleSound } from './sound'
 import { Stage } from './stage'
 import { TALK } from './talk'
 import { Viewer } from './viewer'
+import { walkIn } from './walk'
 
 const app = document.getElementById('app') as HTMLElement
 const HOME: Record<Cat, SceneId> = { originals: 'galerie', barks: 'barks', comics: 'laden', books: 'laden', prints: 'laden', figures: 'laden', offers: 'laden', legal: 'laden' }
@@ -78,17 +79,17 @@ function openMenu(button: HTMLElement, ...items: HTMLElement[]): void {
   menu.querySelector<HTMLElement>('a,button')?.focus()
 }
 function drawBar(): void {
-  const n = bagItems().length
-  const item = (name: 'rooms' | 'search' | 'bag' | 'hints' | 'menu', run: (b: HTMLElement) => void, pop = false) => {
+  const n = marks().length
+  const item = (name: 'rooms' | 'search' | 'marks' | 'hints' | 'menu', run: (b: HTMLElement) => void, pop = false) => {
     const b: HTMLElement = h('button', { 'aria-expanded': pop ? 'false' : undefined, onclick: () => run(b) }, icon(name), h('span', {}, t(UI[name])),
-      name === 'bag' && n > 0 && h('em', {}, String(n)))
+      name === 'marks' && n > 0 && h('em', {}, String(n)))
     return b
   }
   bar.replaceChildren(
     item('rooms', (b) => openMenu(b, ...(Object.keys(SCENES) as SceneId[]).map((s) =>
       h('a', { href: `#/${s}`, 'aria-current': stage.scene === s ? 'page' : undefined }, t(SCENES[s].title)))), true),
     item('search', () => { location.hash = '#/suche' }),
-    item('bag', () => { location.hash = '#/tasche' }),
+    item('marks', () => { location.hash = '#/merkliste' }),
     item('hints', () => { closeMenu(); hush(); stage.hints() }),
     item('menu', (b) => openMenu(b,
       h('button', { onclick: () => { setLang(getLang() === 'de' ? 'en' : 'de'); redraw() } }, t(UI.other)),
@@ -125,15 +126,15 @@ function closeLayer(): void {
 }
 
 /** A catalogue sheet over the room. `up` is where closing leads. */
-async function panel(key: string, title: string, up: string, look: string, body: () => HTMLElement | Promise<HTMLElement>): Promise<void> {
+async function panel(key: string, title: string, up: string, look: Place, body: () => HTMLElement | Promise<HTMLElement>): Promise<void> {
   if (panelKey === key) return
   if (!panelKey) returnTo = document.activeElement instanceof HTMLElement ? document.activeElement : null
   const old = layer.querySelector('.panel')
-  if (old && panelKey) scrolls.set(panelKey, old.scrollTop)
+  if (old && panelKey) scrolls.set(panelKey, walkIn(old)?.strip.scrollLeft ?? old.scrollTop)
   panelKey = key
   const close = h('button', { class: 'round', 'aria-label': t(UI.close), 'data-close': true, onclick: () => { location.hash = up } }, icon('close'))
   const content = h('div', { class: 'content' }, h('p', { class: 'intro' }, t(UI.loading)))
-  const el = h('section', { class: `panel at-${look} in-${stage.scene ?? ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
+  const el = h('section', { class: `panel at-${look} in-${stage.scene ?? ''}${isWall(look) ? ' along' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
     h('header', { class: 'head' }, h('h1', { tabindex: -1 }, title), close), content)
   layer.replaceChildren(el)
   for (const x of [stage.el, bar]) x.inert = true
@@ -142,7 +143,11 @@ async function panel(key: string, title: string, up: string, look: string, body:
     const b = await body()
     if (panelKey !== key) return
     content.replaceChildren(b)
-    el.scrollTop = scrolls.get(key) ?? 0
+    const walk = walkIn(el)
+    const goal = takeGoal()
+    if (walk) walk.strip.scrollLeft = scrolls.get(key) ?? 0
+    else el.scrollTop = scrolls.get(key) ?? 0
+    if (goal !== undefined) walk?.to(goal)
     el.querySelector<HTMLElement>('input')?.focus()
   } catch (err) {
     console.error(err)
@@ -152,6 +157,7 @@ async function panel(key: string, title: string, up: string, look: string, body:
 
 async function route(): Promise<void> {
   closeMenu()
+  document.querySelector<HTMLDialogElement>('dialog[open]')?.close()
   const [, kind = '', id = '', shot = ''] = decodeURIComponent(location.hash).slice(1).split('/')
   const from = leaving
   const previous = here
@@ -194,14 +200,16 @@ async function route(): Promise<void> {
     const shown = panel(`blatt/${id}`, entry.title, up, sheetPlace(entry, cat), () => sheet(id))
     if (shot) await look(id, entry.title, Number(shot) - 1)
     await shown
+    // The wall behind the viewer keeps step with it.
+    if (shot) walkIn(layer)?.to(Number(shot) - 1)
     return
   }
-  if (kind === 'suche' || kind === 'tasche') {
+  if (kind === 'suche' || kind === 'merkliste') {
     const home = stage.scene ?? 'laden'
     void stage.show(home)
-    const title = t(kind === 'suche' ? UI.searchLabel : UI.bag)
+    const title = t(kind === 'suche' ? UI.searchLabel : UI.marks)
     document.title = `${title} · J.L. Comic Art`
-    await panel(kind, title, `#/${home}`, 'counter', () => (kind === 'suche' ? searchPanel() : bagPanel()))
+    await panel(kind, title, `#/${home}`, 'counter', () => (kind === 'suche' ? searchPanel() : marksPanel()))
     return
   }
   location.replace('#/strasse')
@@ -222,14 +230,21 @@ async function look(id: string, title: string, n: number): Promise<void> {
 
 addEventListener('hashchange', () => void route())
 addEventListener('keydown', (e) => {
+  if (document.querySelector('dialog[open]')) return
   if (e.key === 'Escape') {
     if (menu) closeMenu()
     else if (speech.classList.contains('on')) hush()
     else [...layer.querySelectorAll<HTMLElement>('[data-close]')].at(-1)?.click()
-  } else viewer?.key(e)
+  } else if (viewer) viewer.key(e)
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    const walk = walkIn(layer)
+    if (!walk) return
+    e.preventDefault()
+    walk.step(e.key === 'ArrowLeft' ? -1 : 1)
+  }
 })
 stage.el.addEventListener('pointerdown', () => { closeMenu(); hush() })
-onBag(drawBar)
+onMarks(drawBar)
 
 document.documentElement.lang = getLang()
 drawBar()

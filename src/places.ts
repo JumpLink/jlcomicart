@@ -13,6 +13,8 @@ const SPECIAL: Record<string, Place> = {
   barkscomicsmain: 'bookcase', barksstudiomain: 'bookcase', barksfaksimilesmain: 'bookcase',
   barksportfoliosmain: 'counter', barksbiomain: 'wall',
 }
+/** On a wall one walks along; at everything else one stands and looks. */
+export const isWall = (p: Place): boolean => p === 'wall' || p === 'posters'
 export const overviewPlace = (cat: Cat): Place => OVERVIEW[cat]
 export const sheetPlace = (entry: Entry, cat: Cat): Place => SPECIAL[entry.id] ?? (entry.parent && SPECIAL[entry.parent]) ?? SHEET[cat]
 

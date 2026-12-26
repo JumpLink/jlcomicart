@@ -20,7 +20,9 @@ Jeder Push auf `main` veröffentlicht die Seite über GitHub Actions.
 | --- | --- |
 | `src/scenes.ts` | Räume, anklickbare Stellen (in Prozent des Bildes) und die Bilder in den Rahmen |
 | `src/talk.ts` | Gespräche mit dem Ladenbesitzer, deutsch und englisch |
-| `src/catalog.ts` | Regale, Blätter, Suche, Tasche |
+| `src/catalog.ts` | Regale, Blätter, Suche, Merkliste |
+| `src/walk.ts` | die Wand, an der man von Bild zu Bild geht |
+| `src/label.ts` | Messingschild am Rahmen und die Karte mit den Angaben |
 | `src/places.ts` | worauf eine Seite gezeigt wird (Regal, Vitrine, Rahmen, Staffelei, Schublade, Tresen) und welcher Rahmen zu welchem Werk gehört |
 | `src/viewer.ts` | Lupe mit Pinch-Zoom |
 | `public/data`, `public/img`, `src/data/index.json` | erzeugt von `tools/import.py` aus den Seiten der alten Website |

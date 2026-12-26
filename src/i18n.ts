@@ -15,7 +15,7 @@ export const t = (x: Text): string => x[lang]
 export const UI = {
   rooms: { de: 'Räume', en: 'Rooms' },
   search: { de: 'Suchen', en: 'Search' },
-  bag: { de: 'Tasche', en: 'Bag' },
+  marks: { de: 'Merkliste', en: 'Saved' },
   hints: { de: 'Hinweise', en: 'Hints' },
   menu: { de: 'Menü', en: 'Menu' },
   close: { de: 'Schließen', en: 'Close' },
@@ -28,9 +28,11 @@ export const UI = {
   legal: { de: 'Impressum, AGB, Datenschutz', en: 'Imprint, terms, privacy' },
   contact: { de: 'Kontakt', en: 'Contact' },
   oldSite: { de: 'Klassische Seite', en: 'Classic website' },
-  take: { de: 'In die Tasche', en: 'Put in bag' },
-  taken: { de: 'In der Tasche', en: 'In your bag' },
-  remove: { de: 'Herausnehmen', en: 'Take out' },
+  mark: { de: 'Merken', en: 'Save' },
+  marked: { de: 'Gemerkt', en: 'Saved' },
+  remove: { de: 'Von der Merkliste nehmen', en: 'Remove from saved' },
+  sold: { de: 'Verkauft', en: 'Sold' },
+  noDetails: { de: 'Angaben zu diesem Blatt nennt Ihnen J.L. Comic Art gern auf Anfrage.', en: 'J.L. Comic Art will gladly tell you more about this sheet.' },
   preview: { de: 'Vorschaubild, größerer Scan folgt', en: 'Preview image, larger scan to follow' },
   noImage: { de: 'Bild auf Anfrage', en: 'Image on request' },
   zoomIn: { de: 'Vergrößern', en: 'Zoom in' },
@@ -38,13 +40,13 @@ export const UI = {
   next: { de: 'Nächstes Bild', en: 'Next image' },
   prev: { de: 'Voriges Bild', en: 'Previous image' },
   look: { de: 'Bild ansehen', en: 'View image' },
-  bagEmpty: {
-    de: 'Noch ist nichts drin. Legen Sie hinein, was Ihnen gefällt, dann fragen Sie alles zusammen per E-Mail an.',
-    en: 'Nothing in it yet. Put in whatever you like, then ask about everything in a single email.',
+  marksEmpty: {
+    de: 'Noch ist nichts gemerkt. Tippen Sie bei einem Werk auf „Merken“, dann finden Sie es hier wieder.',
+    en: 'Nothing saved yet. Choose “Save” on a piece and you will find it here again.',
   },
-  bagIntro: {
-    de: 'Preise und Verfügbarkeit nennt Ihnen J.L. Comic Art auf Anfrage. Der Knopf öffnet Ihr E-Mail-Programm mit dieser Liste.',
-    en: 'J.L. Comic Art will tell you prices and availability. The button opens your email app with this list.',
+  marksIntro: {
+    de: 'Ihre Merkliste bleibt auf diesem Gerät. Wenn Sie möchten, fragen Sie alles zusammen per E-Mail an.',
+    en: 'Your list stays on this device. If you like, ask about everything in a single email.',
   },
   ask: { de: 'Per E-Mail anfragen', en: 'Ask by email' },
   mailSubject: { de: 'Anfrage aus dem Comicladen', en: 'Enquiry from the comic shop' },

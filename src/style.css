@@ -95,7 +95,7 @@ h1:focus { outline: none; }
 .layer > * { pointer-events: auto; }
 .panel { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; animation: rise .25s ease-out; background: var(--green-deep) url(/place/wall.webp) center bottom / cover; }
 .at-counter { background-image: url(/place/counter.webp); background-position: right top; }
-.in-barks:not(.at-counter) { background-image: radial-gradient(120% 60% at 50% 110%, rgb(255 132 44 / .42), transparent), url(/place/wall.webp); }
+.in-barks:not(.at-counter, .along) { background-image: radial-gradient(120% 60% at 50% 110%, rgb(255 132 44 / .42), transparent), url(/place/wall.webp); }
 /* The fascia over the shop window, on every page. */
 .head { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 16px; padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, calc((100vw - 1240px) / 2)) 10px; background: linear-gradient(#2a6149, var(--green) 30%, #163a2a); border-bottom: 3px solid var(--brass); box-shadow: 0 6px 16px rgb(0 0 0 / .45); color: var(--lamp); }
 .head h1 { flex: 1; min-width: 0; font-size: clamp(1.375rem, 1rem + 1.8vw, 2.125rem); overflow-wrap: anywhere; }
@@ -136,24 +136,21 @@ h1:focus { outline: none; }
 .on-drawer li:nth-child(3n) .cover, .on-counter li:nth-child(3n) .cover { rotate: 1.4deg; }
 .on-drawer li:nth-child(3n + 1) .cover, .on-counter li:nth-child(3n + 1) .cover { rotate: -1.1deg; }
 .on-drawer .blank, .on-counter .blank { height: 200px; margin-block: 5px; }
-.on-drawer .name, .on-counter .name, .on-wall .name { display: block; margin-top: 10px; text-align: center; }
-.on-drawer .name > span, .on-counter .name > span, .on-wall .name > span { display: inline-block; padding: 3px 10px; color: var(--ink); background: var(--paper); box-shadow: 0 1px 4px rgb(0 0 0 / .5); line-height: 1.2; overflow-wrap: anywhere; }
-.on-wall { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 40px 34px; }
-.on-wall a { text-align: center; }
+.on-drawer .name, .on-counter .name { display: block; margin-top: 10px; text-align: center; }
+.on-drawer .name > span, .on-counter .name > span { display: inline-block; padding: 3px 10px; color: var(--ink); background: var(--paper); box-shadow: 0 1px 4px rgb(0 0 0 / .5); line-height: 1.2; overflow-wrap: anywhere; }
 
 /* The painted frames, cut into nine: corners keep their carving, rails follow the size of the picture. */
-.frame { --rail: clamp(20px, 2.4vw, 32px); position: relative; display: inline-block; max-width: 100%; padding: calc(var(--rail) * .94); filter: drop-shadow(0 9px 10px rgb(0 0 0 / .5)); }
+.frame { position: relative; display: inline-block; max-width: 100%; padding: calc(var(--rail) * .94); filter: drop-shadow(0 9px 10px rgb(0 0 0 / .5)); }
 .frame::after { content: ''; position: absolute; inset: 0; border: calc(var(--rail) * 1.99) solid transparent; border-image: url(/place/frame-gold.webp) 290 stretch; pointer-events: none; }
 .frame.carved::after { border-image-source: url(/place/frame-carved.webp); }
 .frame.walnut::after { border-image-source: url(/place/frame-walnut.webp); }
 /* The sheet lies behind the painted easel, whose tape holds its corners. The insets are printed by tools/furniture.py. */
-.frame.easel { display: block; width: min(100%, 640px); margin-inline: auto; padding: 0; aspect-ratio: 2734 / 3780; }
+.frame.easel { display: block; width: min(100cqw - 24px, 62cqh); padding: 0; aspect-ratio: 2734 / 3780; }
 .frame.easel::after { border: 0; background: url(/place/easel.webp) center / 100% 100% no-repeat; }
 .easel .mat { position: absolute; inset: 23.7% 4.8% 31.2% 5%; padding: 1.6%; box-shadow: none; }
-.easel .mat img { width: 100%; height: 100%; max-height: none; object-fit: contain; box-shadow: none; }
-.shot:has(.easel) { width: 100%; }
-.mat { position: relative; display: block; padding: clamp(10px, 1.8vw, 24px); background: #f4eddd; box-shadow: inset 0 0 14px rgb(70 45 20 / .5); }
-.mat img { display: block; max-width: 100%; width: auto; height: auto; max-height: min(620px, 72dvh); box-shadow: 0 0 0 1px rgb(60 40 20 / .5); }
+.piece .easel .mat img { width: 100%; height: 100%; object-fit: contain; box-shadow: none; }
+.mat { position: relative; display: block; padding: var(--mat); background: #f4eddd; box-shadow: inset 0 0 14px rgb(70 45 20 / .5); }
+.mat img { box-shadow: 0 0 0 1px rgb(60 40 20 / .5); }
 
 .sheet-flow { display: grid; gap: 32px; }
 .sheet-flow > * { min-width: 0; }
@@ -163,7 +160,6 @@ h1:focus { outline: none; }
 .legal .note { max-width: 74ch; }
 .legal .prose p + p { margin-top: 10px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 34px 28px; align-items: start; }
-.large .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
 .card { min-width: 0; }
 .card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); gap: 32px; align-items: start; }
 .shots { display: grid; gap: 14px; justify-items: center; }
@@ -182,10 +178,8 @@ h1:focus { outline: none; }
 .wide .bay-shelf ~ .words, .wide .bay-bookcase ~ .words, .wide .bay-cabinet ~ .words { margin-top: -7px; }
 .wide .bay-shelf, .wide .bay-bookcase, .wide .bay-cabinet { height: 420px; padding-bottom: 57px; margin-inline: 9px; }
 .wide .bay-cabinet { padding-bottom: 36px; }
-/* Prints on the counter, posters and small pictures pinned to the wall. */
-.bay-counter img, .bay-posters img, .bay-wall .shot:not(.hangs) img { max-height: 520px; padding: 6px; background: #fffdf6; box-shadow: 0 5px 14px rgb(0 0 0 / .5); }
-.bay-posters .shot, .bay-wall .shot:not(.hangs) { position: relative; }
-.bay-posters .shot::before, .bay-wall .shot:not(.hangs)::before { content: ''; position: absolute; z-index: 1; top: 3px; left: 50%; width: 13px; height: 13px; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe9b0, var(--brass) 45%, #6b4d17); box-shadow: 1px 3px 4px rgb(0 0 0 / .55); }
+/* Prints on the counter. */
+.bay-counter img { max-height: 520px; padding: 6px; background: #fffdf6; box-shadow: 0 5px 14px rgb(0 0 0 / .5); }
 .missing { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; font-family: var(--title); font-size: 1.25rem; }
 .price { font-weight: 700; color: var(--red); }
 .row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 10px; }
@@ -215,6 +209,76 @@ td { font-variant-numeric: tabular-nums; }
 .hits small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .9375rem; line-height: 1.35; }
 .big { display: inline-flex; align-items: center; min-height: 52px; padding: 10px 24px; border-radius: 8px; background: var(--red); color: #fff; font-weight: 700; font-size: 1.125rem; text-decoration: none; }
 .big:hover { background: #82211a; }
+
+/* ---- Along the wall: pictures side by side, the painted wall scrolls with them ---- */
+.panel.along { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+.along .content { width: 100%; max-width: none; padding: 0; min-height: 0; }
+.along .content > .intro { padding-top: 24px; }
+.walk { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; color: var(--paper); }
+.strip { container-type: size; position: relative; overflow: auto hidden; scroll-snap-type: x proximity; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--brass) var(--wood-deep); }
+.strip:focus-visible { outline-offset: -3px; }
+.track { display: flex; align-items: center; gap: clamp(44px, 6cqw, 110px); width: max-content; min-width: 100%; height: 100%; padding-inline: clamp(44px, 7cqw, 130px); justify-content: safe center; background: url(/place/wall-long.webp) 0 0 / auto 116% repeat-x; }
+.hang { --rail: clamp(20px, 2.4vw, 32px); --mat: clamp(10px, 1.8vw, 24px); --edge: calc(var(--rail) * 1.88 + var(--mat) * 2); --tall: calc(100cqh - var(--edge) - 74px); --broad: min(100cqw - var(--edge) - 28px, max(340px, 44cqw)); position: relative; flex: none; display: grid; place-items: center; scroll-snap-align: center; padding-bottom: 14px; }
+.piece { position: relative; display: block; width: fit-content; text-decoration: none; }
+.hang .shot { max-width: none; }
+.hang .shot:hover { translate: none; }
+/* Known before the picture has loaded, so that nothing shifts while one walks. Small scans grow by half at most. */
+.piece img { display: block; max-width: none; height: auto; width: min(var(--w) * 1.5px, var(--broad), var(--r) * var(--tall)); }
+.piece .frame { max-width: none; vertical-align: top; }
+.piece .missing, .piece .blank { width: 240px; height: min(300px, var(--tall)); margin: 0; color: var(--ink); }
+.pinned { position: relative; display: block; padding: 7px 7px 26px; background: #fffdf6; box-shadow: 0 5px 14px rgb(0 0 0 / .5); }
+.pinned::before { content: ''; position: absolute; z-index: 1; top: 3px; left: 50%; width: 13px; height: 13px; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe9b0, var(--brass) 45%, #6b4d17); box-shadow: 1px 3px 4px rgb(0 0 0 / .55); }
+/* The brass sign, screwed to the lower rail. */
+.sign { position: absolute; z-index: 2; left: 50%; bottom: 0; translate: -50% 40%; display: flex; align-items: center; gap: 8px; width: max-content; max-width: max(100% - 12px, 190px); min-height: 36px; padding: 5px 20px; border: 1px solid #5d4214; border-radius: 3px; color: #2b1c07; font: 400 1.125rem/1.15 var(--title); background: radial-gradient(circle at 9px 50%, #5d4214 2px, transparent 2.8px), radial-gradient(circle at calc(100% - 9px) 50%, #5d4214 2px, transparent 2.8px), linear-gradient(172deg, #f6dc98, #dcb35c 42%, #c2923c 58%, #e3bf6e); box-shadow: inset 0 1px 0 #fff1c4, 0 3px 6px rgb(0 0 0 / .55); }
+.sign::after { content: ''; position: absolute; inset: -5px 0; }
+.sign > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sign small { font-size: .9375rem; }
+.sign svg { width: 20px; height: 20px; }
+.sign:hover, .piece:hover > span.sign { filter: brightness(1.1); }
+.sign.marked::before { content: ''; position: absolute; right: 26px; top: -7px; width: 12px; height: 20px; background: var(--red); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); }
+.sold { width: 13px; height: 13px; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f0776a, #b3261b 55%); box-shadow: 0 1px 2px rgb(0 0 0 / .5); }
+.stands .sign { bottom: 27%; }
+.notice .note { width: min(480px, 100cqw - 40px); max-height: calc(100cqh - 56px); overflow-y: auto; overscroll-behavior: contain; }
+.notice.broad .note { width: min(max-content, 100cqw - 40px); max-width: min(720px, 100cqw - 40px); }
+.notice p + p { margin-top: 8px; }
+.notice h3 { font-size: 1.5rem; margin-bottom: 8px; }
+.walk .viewer-foot { flex-wrap: nowrap; padding-inline: max(16px, calc((100vw - 1240px) / 2)); }
+.walk .viewer-foot > :not(.tools) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.all-of { line-height: 44px; }
+.walk .count { white-space: nowrap; }
+.walk .tools { align-items: center; }
+.walk .round:disabled { opacity: .35; cursor: default; }
+@container (max-width: 640px) {
+  .track { gap: 0; padding: 0; }
+  .hang { width: 100cqw; }
+}
+@container (max-height: 360px) {
+  .track { gap: 64px; }
+  .hang { --rail: 14px; --mat: 6px; --tall: calc(100cqh - var(--edge) - 48px); }
+  .sign { font-size: 1rem; min-height: 32px; }
+}
+@media (max-height: 480px) { .along .head, .walk .viewer-foot { padding-block: 2px; min-height: 0; } .along .head h1 { font-size: 1.375rem; } }
+@media (max-width: 640px) { .strip { scroll-snap-type: x mandatory; scrollbar-width: none; } .hang { scroll-snap-stop: always; } }
+
+/* The card behind the sign. */
+.info { width: min(520px, 100vw - 24px); max-width: none; max-height: min(82dvh, 760px); margin: auto; padding: 0; border: 0; color: var(--ink); background: none; overflow: visible; }
+.info[open] { display: flex; animation: rise .22s ease-out; }
+.info::backdrop { background: rgb(10 14 11 / .62); }
+.info-card { flex: 1; min-width: 0; overflow-y: auto; overscroll-behavior: contain; overflow-wrap: anywhere; padding: 26px 28px 22px; background: linear-gradient(#fbf4e1, var(--paper)); border-radius: 4px; outline: 1px solid #b98d3c; outline-offset: -9px; box-shadow: 0 14px 50px rgb(0 0 0 / .7); }
+.info-card > .round { float: right; margin: -10px -12px 0 8px; }
+.info h2 { font: 400 1.75rem/1.15 var(--title); margin: 0 0 12px; text-wrap: balance; }
+.kicker { color: var(--green); font-weight: 700; }
+.info-card > p + p { margin-top: 5px; }
+.about { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--paper-edge); font-size: 1rem; }
+.info .row { margin-top: 18px; }
+dl { margin: 8px 0; border-top: 1px solid var(--paper-edge); }
+dl > div { display: grid; grid-template-columns: minmax(84px, 32%) minmax(0, 1fr); gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--paper-edge); }
+dt { color: #6a5440; font-weight: 400; }
+dd { margin: 0; }
+@media (max-width: 640px) {
+  .info { width: 100vw; margin: auto 0 0; max-height: 78dvh; }
+  .info-card { border-radius: 12px 12px 0 0; padding-bottom: calc(24px + var(--safe-b)); }
+}
 
 /* ---- Magnifying glass ---- */
 .viewer { position: absolute; inset: 0; z-index: 5; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: linear-gradient(rgb(12 16 13 / .8), rgb(12 16 13 / .8)), url(/place/wall.webp) center / cover; color: var(--paper); }

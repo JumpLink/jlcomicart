@@ -58,11 +58,11 @@ export const TALK: Record<string, Node> = {
   },
   order: {
     text: {
-      de: 'Legen Sie alles, was Ihnen gefällt, in die Tasche und schicken Sie die Liste per E-Mail. J.L. Comic Art meldet sich mit Preis und Versandkosten. Verschickt wird weltweit, gut verpackt und versichert, gegen Vorkasse oder innerhalb Deutschlands per Nachnahme.',
-      en: 'Put everything you like into your bag and send the list by email. J.L. Comic Art will get back to you with prices and shipping costs. We ship worldwide, well packed and insured, against prepayment.',
+      de: 'Merken Sie sich alles, was Ihnen gefällt, und schicken Sie die Liste per E-Mail. J.L. Comic Art meldet sich mit Preis und Versandkosten. Verschickt wird weltweit, gut verpackt und versichert, gegen Vorkasse oder innerhalb Deutschlands per Nachnahme.',
+      en: 'Save everything you like and send the list by email. J.L. Comic Art will get back to you with prices and shipping costs. We ship worldwide, well packed and insured, against prepayment.',
     },
     choices: [
-      { label: { de: 'Tasche öffnen', en: 'Open the bag' }, href: '#/tasche' },
+      { label: { de: 'Merkliste öffnen', en: 'Open the saved list' }, href: '#/merkliste' },
       { label: { de: 'Versandbedingungen und AGB lesen', en: 'Read the shipping terms' }, href: '#/blatt/kontaktmain' },
       more,
     ],

@@ -16,7 +16,8 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Props = 
 const PATHS = {
   rooms: 'M4 21V9l8-6 8 6v12M9 21v-7h6v7',
   search: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M15.5 15.5 21 21',
-  bag: 'M5 8h14l1 13H4L5 8M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8',
+  marks: 'M7 3.5h10a1 1 0 0 1 1 1V21l-6-4.5L6 21V4.5a1 1 0 0 1 1-1',
+  info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v5.5M12 7.5v.1',
   hints: 'M9 18h6M10 21h4M8 15a6 6 0 1 1 8 0c-.7.6-1 1.300-1 3H9c0-1.700-.3-2.400-1-3',
   menu: 'M4 7h16M4 12h16M4 17h16',
   close: 'M5 5l14 14M19 5 5 19',

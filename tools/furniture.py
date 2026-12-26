@@ -7,7 +7,7 @@ without the side posts). The -n versions leave out the middle, for narrow screen
 """
 import sys
 from pathlib import Path
-from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
 SRC = Path(sys.argv[1]); OUT = Path(__file__).resolve().parent.parent / 'public/place'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -54,7 +54,11 @@ for name, (x0, x1) in zip(('gold', 'carved', 'walnut'), [r for r in runs if r[1]
     im.putalpha(ImageChops.invert(hole))
     save(im, f'frame-{name}', 900, 86)
 
-save(Image.open(SRC / 'wall.png').convert('RGB'), 'wall', 2200, 78)
+wall = Image.open(SRC / 'wall.png').convert('RGB')
+save(wall, 'wall', 2200, 78)
+# Beside its mirror image the wall goes on without a seam.
+long = Image.new('RGB', (wall.width * 2, wall.height)); long.paste(wall, (0, 0)); long.paste(ImageOps.mirror(wall), (wall.width, 0))
+save(long, 'wall-long', 3600, 78)
 save(Image.open(SRC / 'counter.png').convert('RGB'), 'counter', 2200, 78)
 save(Image.open(SRC / 'drawer.png').convert('RGB'), 'drawer', 2000, 80)
 
