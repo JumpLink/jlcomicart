@@ -68,21 +68,23 @@ export class Stage {
     this.placed = []
     this.backdrop.style.backgroundImage = `url(./scene/${scene.image}-s.webp)`
     this.say('')
-    const parts: HTMLElement[] = [h('img', { class: 'painting', src, alt: t(scene.title), draggable: 'false' })]
+    const parts: HTMLElement[] = []
+    for (const spot of scene.hotspots) {
+      if (spot.art) {
+        const { src: art, quad, bare } = spot.art
+        const w = quad[1][0] - quad[0][0], hh = (quad[3][1] - quad[0][1]) / RATIO
+        const el = h('div', { class: bare ? 'art bare' : 'art' }, h('img', { src: `./img/${art}.webp`, alt: '', draggable: 'false' }))
+        this.placed.push({ el, quad, w: 300, h: (300 * hh) / w })
+        parts.push(el)
+      }
+    }
+    // The frames of the painting are cut out: the art lies behind it and always fits.
+    parts.push(h('img', { class: 'painting', src, alt: t(scene.title), draggable: 'false' }))
     for (const g of scene.glows) parts.push(h('i', { class: g.fire ? 'glow fire' : 'glow', style: `left:${g.x}%;top:${g.y}%;width:${g.r}%` }))
     if (scene.chalk) {
       const el = h('div', { class: 'chalk', 'aria-hidden': 'true' }, t(scene.chalk.text))
       this.placed.push({ el, quad: scene.chalk.quad, w: 100, h: 200 })
       parts.push(el)
-    }
-    for (const spot of scene.hotspots) {
-      if (spot.art) {
-        const { src: art, quad } = spot.art
-        const w = quad[1][0] - quad[0][0], hh = (quad[3][1] - quad[0][1]) / RATIO
-        const img = h('img', { class: 'art', src: `./img/${art}.webp`, alt: '', draggable: 'false' })
-        this.placed.push({ el: img, quad, w: 300, h: (300 * hh) / w })
-        parts.push(img)
-      }
     }
     // Small things last, so that they stay on top of large ones they overlap with.
     const byRoom = [...scene.hotspots].sort((a, b) => b.box[2] * b.box[3] - a.box[2] * a.box[3])

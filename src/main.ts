@@ -3,10 +3,11 @@ import '@fontsource/alegreya-sans/400.css'
 import '@fontsource/alegreya-sans/700.css'
 import './style.css'
 import { bagItems, onBag } from './bag'
-import { bagPanel, CATS, imagesOf, searchPanel, sheet, shelf } from './catalog'
+import { bagPanel, CATS, imagesOf, overview, searchPanel, sheet } from './catalog'
 import { find, INDEX, type Cat } from './data'
 import { h, icon } from './dom'
 import { getLang, setLang, t, UI } from './i18n'
+import { overviewPlace, sheetPlace } from './places'
 import { SCENES, type Hotspot, type SceneId } from './scenes'
 import { bell, soundOn, toggleSound } from './sound'
 import { Stage } from './stage'
@@ -109,6 +110,8 @@ function redraw(): void {
 let panelKey = ''
 let viewer: Viewer | undefined
 let returnTo: HTMLElement | null = null
+let here = ''
+const opened = new Map<string, string>()
 const scrolls = new Map<string, number>()
 
 function closeLayer(): void {
@@ -130,7 +133,7 @@ async function panel(key: string, title: string, up: string, look: string, body:
   panelKey = key
   const close = h('button', { class: 'round', 'aria-label': t(UI.close), 'data-close': true, onclick: () => { location.hash = up } }, icon('close'))
   const content = h('div', { class: 'content' }, h('p', { class: 'intro' }, t(UI.loading)))
-  const el = h('section', { class: `panel ${look}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
+  const el = h('section', { class: `panel at-${look} in-${stage.scene ?? ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
     h('header', { class: 'head' }, h('h1', { tabindex: -1 }, title), close), content)
   layer.replaceChildren(el)
   for (const x of [stage.el, bar]) x.inert = true
@@ -151,6 +154,8 @@ async function route(): Promise<void> {
   closeMenu()
   const [, kind = '', id = '', shot = ''] = decodeURIComponent(location.hash).slice(1).split('/')
   const from = leaving
+  const previous = here
+  here = location.hash || '#/strasse'
   leaving = undefined
   if (kind !== 'blatt' || !shot) {
     viewer?.dispose()
@@ -174,7 +179,7 @@ async function route(): Promise<void> {
     if (only) { location.replace(`#/blatt/${only.id}`); return }
     void stage.show(stage.scene ?? HOME[id])
     document.title = `${t(CATS[id].title)} · J.L. Comic Art`
-    await panel(`regal/${id}`, t(CATS[id].title), `#/${stage.scene ?? HOME[id]}`, 'wood', () => shelf(id))
+    await panel(`regal/${id}`, t(CATS[id].title), `#/${stage.scene ?? HOME[id]}`, overviewPlace(id), () => overview(id))
     return
   }
   const found = kind === 'blatt' ? find(id) : undefined
@@ -182,9 +187,11 @@ async function route(): Promise<void> {
     const home = stage.scene ?? HOME[found.cat]
     void stage.show(home)
     const { entry, cat } = found
-    const up = entry.parent ? `#/blatt/${entry.parent}` : INDEX[cat].length > 1 ? `#/regal/${cat}` : `#/${home}`
+    // Closing leads back to where the page was opened, else to its shelf.
+    if (previous && !previous.startsWith('#/blatt/')) opened.set(id, previous)
+    const up = opened.get(id) ?? (entry.parent ? `#/blatt/${entry.parent}` : INDEX[cat].length > 1 ? `#/regal/${cat}` : `#/${home}`)
     document.title = `${entry.title} · J.L. Comic Art`
-    const shown = panel(`blatt/${id}`, entry.title, up, 'desk-top', async () => (await sheet(id)).el)
+    const shown = panel(`blatt/${id}`, entry.title, up, sheetPlace(entry, cat), () => sheet(id))
     if (shot) await look(id, entry.title, Number(shot) - 1)
     await shown
     return
@@ -194,7 +201,7 @@ async function route(): Promise<void> {
     void stage.show(home)
     const title = t(kind === 'suche' ? UI.searchLabel : UI.bag)
     document.title = `${title} · J.L. Comic Art`
-    await panel(kind, title, `#/${home}`, 'desk-top', () => (kind === 'suche' ? searchPanel() : bagPanel()))
+    await panel(kind, title, `#/${home}`, 'counter', () => (kind === 'suche' ? searchPanel() : bagPanel()))
     return
   }
   location.replace('#/strasse')

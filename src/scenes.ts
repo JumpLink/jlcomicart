@@ -17,7 +17,7 @@ export interface Hotspot {
   label: Text
   action: Action
   /** A picture of the catalogue that hangs here. */
-  art?: { src: string; quad: Quad }
+  art?: { src: string; quad: Quad; /** No white mat around it. */ bare?: boolean }
 }
 export interface Scene {
   title: Text
@@ -77,8 +77,8 @@ export const SCENES: Record<SceneId, Scene> = {
       { box: [74.8, 24, 12, 57], label: { de: 'Figuren in der Vitrine ansehen', en: 'Look at the figures in the cabinet' }, action: { go: '/regal/figures' } },
       { box: [84.6, 50, 10.2, 45], label: { de: 'Poster durchsehen', en: 'Go through the posters' }, action: { go: '/blatt/poster' } },
       {
-        box: [88, 10, 10.5, 37], label: { de: 'Signierte Drucke ansehen', en: 'See the signed prints' }, action: { go: '/regal/prints' },
-        art: { src: 'willeisnersubway', quad: [[89.6, 19], [95.2, 17.2], [96.4, 46], [90.6, 43.2]] },
+        box: [88, 10, 10.5, 37], label: { de: 'Signierte Drucke ansehen', en: 'See the signed prints' }, action: { go: '/blatt/divsigndrucke' },
+        art: { src: 'willeisnersubway', bare: true, quad: [[89.4, 19.3], [96.4, 15.1], [96.5, 42.9], [89.6, 42.9]] },
       },
     ],
   },
@@ -88,14 +88,14 @@ export const SCENES: Record<SceneId, Scene> = {
     focus: 45,
     glows: [{ x: 24.5, y: 10, r: 13 }, { x: 75.4, y: 10, r: 13 }],
     hotspots: [
-      { box: [19, 29, 9.8, 22.5], label: { de: 'Don Rosa ansehen', en: 'Look at Don Rosa' }, action: { go: '/blatt/oartdonrosa' }, art: { src: 'donrosatime3', quad: rect(21.3, 33, 26.5, 48.2) } },
-      { box: [29.7, 29, 9.8, 22.5], label: { de: 'William Van Horn ansehen', en: 'Look at William Van Horn' }, action: { go: '/blatt/wvanhorn' }, art: { src: 'vhornoa-scrooge-1a600', quad: rect(31.9, 33.3, 36.9, 47.5) } },
-      { box: [40.2, 29, 9.8, 22.5], label: { de: 'Daan Jippes ansehen', en: 'Look at Daan Jippes' }, action: { go: '/blatt/oartjippes' }, art: { src: 'jippescover1a700', quad: rect(42.1, 33, 47.4, 47) } },
-      { box: [50.6, 29, 9.8, 22.5], label: { de: 'Romanheft-Titelbilder ansehen', en: 'Look at the pulp cover paintings' }, action: { go: '/blatt/romanoa' }, art: { src: 'sos105oa1b700', quad: rect(52.7, 33.1, 57.8, 47.6) } },
-      { box: [61.1, 29, 9.8, 22.5], label: { de: 'Volker Reiche ansehen', en: 'Look at Volker Reiche' }, action: { go: '/blatt/oartvreiche' }, art: { src: 'vreiche27-79d', quad: rect(62.7, 32.2, 68.8, 47.9) } },
-      { box: [71.6, 29, 9.8, 22.5], label: { de: 'Vicar ansehen', en: 'Look at Vicar' }, action: { go: '/blatt/oartvicar' }, art: { src: 'oavicarstockcar2a999', quad: rect(72.9, 31.8, 79.4, 48.2) } },
+      { box: [19, 29, 9.8, 22.5], label: { de: 'Don Rosa ansehen', en: 'Look at Don Rosa' }, action: { go: '/blatt/oartdonrosa' }, art: { src: 'donrosatime3', quad: rect(20.4, 31.4, 27.4, 48.5) } },
+      { box: [29.7, 29, 9.8, 22.5], label: { de: 'William Van Horn ansehen', en: 'Look at William Van Horn' }, action: { go: '/blatt/wvanhorn' }, art: { src: 'vhornoa-scrooge-1a600', quad: rect(30.9, 31.2, 38, 48.7) } },
+      { box: [40.2, 29, 9.8, 22.5], label: { de: 'Daan Jippes ansehen', en: 'Look at Daan Jippes' }, action: { go: '/blatt/oartjippes' }, art: { src: 'jippescover1a700', quad: rect(41.2, 31.2, 48.4, 48.8) } },
+      { box: [50.6, 29, 9.8, 22.5], label: { de: 'Romanheft-Titelbilder ansehen', en: 'Look at the pulp cover paintings' }, action: { go: '/blatt/romanoa' }, art: { src: 'sos4oa1c700', quad: rect(51.7, 31.2, 58.9, 48.6) } },
+      { box: [61.1, 29, 9.8, 22.5], label: { de: 'Volker Reiche ansehen', en: 'Look at Volker Reiche' }, action: { go: '/blatt/oartvreiche' }, art: { src: 'vreiche27-79d', quad: rect(62.4, 31.6, 69.3, 48.3) } },
+      { box: [71.6, 29, 9.8, 22.5], label: { de: 'Vicar ansehen', en: 'Look at Vicar' }, action: { go: '/blatt/oartvicar' }, art: { src: 'oavicarstockcar2a999', quad: rect(72.6, 31.1, 79.8, 48.8) } },
       { box: [31, 59.5, 31.5, 24], label: { de: 'Alle Originalzeichnungen im Planschrank', en: 'All original drawings in the plan chest' }, action: { go: '/regal/originals' } },
-      { box: [62.6, 53, 15.8, 40], label: { de: 'Popeye auf der Staffelei ansehen', en: 'Look at Popeye on the easel' }, action: { go: '/blatt/oartbudsagendorf' }, art: { src: 'bssunday62b900', quad: [[64.5, 55.9], [77, 56.6], [75.5, 73], [63.8, 71.4]] } },
+      { box: [62.6, 53, 15.8, 40], label: { de: 'Popeye auf der Staffelei ansehen', en: 'Look at Popeye on the easel' }, action: { go: '/blatt/oartbudsagendorf' }, art: { src: 'bssunday62b900', bare: true, quad: [[64.6, 55.4], [77.1, 56.2], [76.3, 73.9], [63.5, 71.8]] } },
       { box: [18, 60, 16.6, 33], label: { de: 'Katze streicheln', en: 'Stroke the cat' }, action: { cat: true, say: { de: 'Wie ist sie so schnell vom Tresen hierhergekommen? Der Sessel ist jedenfalls besetzt.', en: 'How did she get here from the counter so quickly? The armchair is taken, at any rate.' } } },
       { box: [2.5, 14, 13.5, 72], label: { de: 'Zurück in den Laden', en: 'Back to the shop' }, action: { go: '/laden', zoom: true } },
       { box: [85.5, 12, 12, 78], label: { de: 'Ins Barks-Kabinett', en: 'Into the Barks study' }, action: { go: '/barks', zoom: true } },
@@ -107,9 +107,9 @@ export const SCENES: Record<SceneId, Scene> = {
     focus: 46,
     glows: [{ x: 24.4, y: 11, r: 13 }, { x: 75.4, y: 11, r: 13 }, { x: 49.8, y: 73, r: 15, fire: true }, { x: 86, y: 60, r: 9 }],
     hotspots: [
-      { box: [40.5, 17, 19, 26], label: { de: 'Lithographien von Another Rainbow', en: 'Another Rainbow lithographs' }, action: { go: '/blatt/barksarlithoshauptseite' }, art: { src: 'arl2g', quad: rect(42.8, 21.6, 57.1, 39) } },
-      { box: [18.9, 27.5, 8.6, 20], label: { de: 'Wer war Carl Barks?', en: 'Who was Carl Barks?' }, action: { go: '/blatt/barksbiomain' }, art: { src: 'barksportrat1a', quad: rect(20.4, 30.7, 25.9, 45) } },
-      { box: [27.9, 27.5, 8.6, 20], label: { de: 'Originalzeichnungen von Barks', en: 'Original drawings by Barks' }, action: { go: '/blatt/barksoriginalartmain' }, art: { src: 'large-barks-caliph-of-bagdad-drawing', quad: rect(29.4, 30.7, 34.9, 45) } },
+      { box: [40.5, 17, 19, 26], label: { de: 'Lithographien von Another Rainbow', en: 'Another Rainbow lithographs' }, action: { go: '/blatt/barksarlithoshauptseite' }, art: { src: 'arl2g', bare: true, quad: rect(42.4, 21, 57.6, 39.4) } },
+      { box: [18.9, 27.5, 8.6, 20], label: { de: 'Wer war Carl Barks?', en: 'Who was Carl Barks?' }, action: { go: '/blatt/barksbiomain' }, art: { src: 'barksportrat1a', bare: true, quad: rect(20.3, 30.1, 26.2, 45.3) } },
+      { box: [27.9, 27.5, 8.6, 20], label: { de: 'Originalzeichnungen von Barks', en: 'Original drawings by Barks' }, action: { go: '/blatt/barksoriginalartmain' }, art: { src: 'large-barks-caliph-of-bagdad-drawing', bare: true, quad: rect(29.2, 30.1, 35.1, 45.3) } },
       { box: [40, 43.6, 20.6, 8], label: { de: 'Porzellanfiguren auf dem Kaminsims', en: 'Porcelain figurines on the mantelpiece' }, action: { go: '/blatt/barksporzellanfiguren' } },
       { box: [19.2, 64, 17.5, 28], label: { de: 'Bronzefiguren', en: 'Bronze figures' }, action: { go: '/blatt/barksbronzefiguren' } },
       { box: [63.2, 18, 19.4, 44], label: { de: 'Barks-Comics und -Bücher', en: 'Barks comics and books' }, action: { go: '/blatt/barkscomicsmain' } },

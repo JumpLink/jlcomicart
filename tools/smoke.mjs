@@ -9,7 +9,7 @@ const server = given ? null : await preview({ preview: { port: 4179 } })
 const base = given ?? 'http://localhost:4179/'
 const problems = []
 mkdirSync('shots', { recursive: true })
-process.on('unhandledRejection', (e) => { console.log([...problems, String(e)].join('\n')); process.exit(1) })
+process.on('uncaughtException', (e) => { console.log([...problems, String(e)].join('\n')); process.exit(1) })
 const browser = await chromium.launch({ channel: 'chrome' })
 const check = (ok, what) => { if (!ok) problems.push(what) }
 
@@ -23,7 +23,7 @@ async function open(name, options) {
   await page.waitForSelector('.painting')
   await page.waitForTimeout(700)
   const shot = (s) => page.screenshot({ path: `shots/${name}-${s}.png` })
-  const at = (hash) => page.waitForFunction((x) => location.hash === x, hash, { timeout: 5000 }).catch(() => problems.push(`${name}: expected ${hash}, got ${page.url()}`))
+  const at = (hash) => page.waitForFunction((x) => location.hash === x, hash, { timeout: 5000 }).then(() => page.waitForTimeout(150)).catch(() => problems.push(`${name}: expected ${hash}, got ${page.url()}`))
   return { page, shot, at }
 }
 const broken = (page) => page.evaluate(() => [...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src))
@@ -45,8 +45,11 @@ async function tour(name, options) {
   check(!(await wide(page)), `${name}: shelf scrolls sideways`)
   await page.locator('a[href="#/blatt/batman"]').click(); await at('#/blatt/batman'); await page.waitForSelector('table'); await page.waitForTimeout(400); await shot('5-batman')
   check(!(await wide(page)), `${name}: sheet scrolls sideways`)
-  await page.goBack(); await page.goBack(); await at('#/laden'); await page.waitForTimeout(500)
+  await page.keyboard.press('Escape'); await at('#/regal/comics')
+  await page.keyboard.press('Escape'); await at('#/laden'); await page.waitForTimeout(500)
   await press('Zur Galerie der Originalzeichnungen'); await at('#/galerie'); await page.waitForTimeout(1300); await shot('6-galerie')
+  const flat = await page.evaluate(() => [...document.querySelectorAll('.art img')].filter((i) => i.offsetWidth < 100 || i.offsetHeight < 100).map((i) => i.src))
+  check(!flat.length, `${name}: art without size: ${flat}`)
   await press('Don Rosa ansehen'); await at('#/blatt/oartdonrosa'); await page.waitForSelector('.shot img'); await page.waitForTimeout(500); await shot('7-donrosa')
   await page.locator('.card .take').first().click()
   await page.locator('.shot').first().click(); await at('#/blatt/oartdonrosa/1'); await page.waitForTimeout(700); await shot('8-lupe')
@@ -63,6 +66,7 @@ async function tour(name, options) {
   await shot('9-zoom')
   await page.getByRole('button', { name: 'Nächstes Bild' }).click(); await at('#/blatt/oartdonrosa/2')
   await page.keyboard.press('Escape'); await at('#/blatt/oartdonrosa')
+  await page.keyboard.press('Escape'); await at('#/galerie')
   await page.goto(`${base}#/tasche`); await page.waitForTimeout(400); await shot('10-tasche')
   check((await page.locator('.hits li').count()) === 1, `${name}: bag is empty`)
   check(decodeURIComponent(await page.locator('.big').getAttribute('href')).includes('Don Rosa'), `${name}: mail lacks the item`)
@@ -77,26 +81,40 @@ async function tour(name, options) {
   await page.context().close()
 }
 
+/** One picture of every kind of place in the catalogue. */
+async function places(name, options) {
+  const { page, shot } = await open(name, options)
+  for (const hash of ['regal/comics', 'regal/books', 'regal/figures', 'regal/originals', 'regal/prints', 'regal/barks', 'blatt/wvanhorn', 'blatt/divsigndrucke', 'blatt/marvel', 'blatt/comicfiguren', 'blatt/barksarlithoshauptseite', 'blatt/poster', 'blatt/romanoa', 'blatt/kontaktmain']) {
+    await page.evaluate((x) => { location.hash = `#/${x}` }, hash)
+    await page.waitForTimeout(650)
+    if (await wide(page)) problems.push(`${name} ${hash}: scrolls sideways`)
+    await shot(`ort-${hash.replace('/', '-')}`)
+  }
+  await page.context().close()
+}
+
 /** Every catalogue sheet once, split over a few tabs. */
 async function sheets(ids) {
   const { page } = await open('sheets', { viewport: { width: 390, height: 844 } })
   for (const id of ids) {
     await page.evaluate((x) => { location.hash = `#/blatt/${x}` }, id)
-    await page.waitForSelector(`.paper`, { timeout: 5000 }).catch(() => problems.push(`${id}: no sheet`))
+    await page.waitForSelector('.sheet-flow', { timeout: 5000 }).catch(() => problems.push(`${id}: no sheet`))
     await page.waitForTimeout(110)
-    if (!(await page.locator('.paper').innerText().catch(() => '')).trim()) problems.push(`${id}: empty`)
+    if (!(await page.locator('.sheet-flow').innerText().catch(() => '')).trim()) problems.push(`${id}: empty`)
     if (await wide(page)) problems.push(`${id}: scrolls sideways`)
     for (const b of await broken(page)) problems.push(`${id}: broken picture ${b}`)
   }
   await page.context().close()
 }
 
+const desktop = { viewport: { width: 1440, height: 900 } }
+const phone = { viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }
 const index = JSON.parse(readFileSync('src/data/index.json', 'utf8'))
 const ids = Object.values(index).flat().map((e) => e.id)
 const part = (n, of) => ids.filter((_, i) => i % of === n)
 await Promise.all([
-  tour('desktop', { viewport: { width: 1440, height: 900 } }),
-  tour('phone', { viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }),
+  tour('desktop', desktop), places('desktop', desktop),
+  tour('phone', phone), places('phone', phone),
   ...(given ? [] : [0, 1, 2].map((n) => sheets(part(n, 3)))),
 ])
 await browser.close()

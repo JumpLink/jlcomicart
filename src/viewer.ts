@@ -11,7 +11,7 @@ export class Viewer {
   private img = h('img', { class: 'sheet', draggable: 'false', alt: '' })
   private box = h('div', { class: 'desk' })
   private count = h('span', { class: 'count' })
-  private note = h('span', { class: 'note' })
+  private note = h('span', { class: 'remark' })
   private scale = 1
   private pos: Point = { x: 0, y: 0 }
   private pointers = new Map<number, Point>()
@@ -24,7 +24,7 @@ export class Viewer {
     const many = list.length > 1
     this.el = h('section', { class: 'viewer', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
       this.box,
-      h('header', { class: 'viewer-top' }, h('strong', {}, title), this.count,
+      h('header', { class: 'head viewer-top' }, h('strong', {}, title), this.count,
         h('button', { class: 'round', 'aria-label': t(UI.close), 'data-close': true, onclick: close }, icon('close'))),
       h('footer', { class: 'viewer-foot' },
         this.note,

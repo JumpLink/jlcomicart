@@ -2,6 +2,7 @@ import { bagItems, inBag, toggleBag, type BagItem } from './bag'
 import { find, full, INDEX, isImg, loadPage, loadSearch, thumb, type Block, type Card, type Cat, type Entry, type Img } from './data'
 import { h, icon } from './dom'
 import { getLang, t, UI, type Text } from './i18n'
+import { frameOf, HANGING, overviewPlace, sheetPlace, type Place } from './places'
 
 export const CATS: Record<Cat, { title: Text; intro: Text }> = {
   comics: {
@@ -42,14 +43,19 @@ const placeholder = (title: string) =>
 const picture = (i: Img, alt: string, big = false) =>
   h('img', { src: big ? full(i.src) : thumb(i), width: i.w, height: i.h, alt, loading: 'lazy', decoding: 'async' })
 
-export function shelf(cat: Cat): HTMLElement {
+export function overview(cat: Cat): HTMLElement {
   const c = CATS[cat]
-  const items = INDEX[cat].map((e: Entry) =>
-    h('li', {}, h('a', { href: `#/blatt/${e.id}` },
-      e.cover ? h('span', { class: 'cover' }, picture(e.cover, '')) : placeholder(e.title),
-      h('span', { class: 'name' }, e.title))))
-  return h('div', {}, t(c.intro) && h('p', { class: 'intro' }, t(c.intro)), h('ul', { class: `shelf shelf-${cat}` }, ...items))
+  const place = overviewPlace(cat)
+  const items = INDEX[cat].map((e: Entry) => {
+    const pic = e.cover && picture(e.cover, '')
+    return h('li', {}, h('a', { href: `#/blatt/${e.id}` },
+      pic ? (place === 'wall' ? framed(pic, frameOf(e.id)) : h('span', { class: 'cover' }, pic)) : placeholder(e.title),
+      h('span', { class: 'name' }, h('span', {}, e.title))))
+  })
+  return h('div', {}, t(c.intro) && h('p', { class: 'intro note' }, t(c.intro)), h('ul', { class: `all on-${place}` }, ...items))
 }
+
+const framed = (inner: HTMLElement, frame: string) => h('span', { class: `frame ${frame}` }, h('span', { class: 'mat' }, inner))
 
 /** The old pages broke their lines by hand. Put running text together again, keep short lines apart. */
 export function paragraphs(lines: string[]): string[] {
@@ -79,31 +85,64 @@ export function bagButton(item: BagItem): HTMLElement {
 }
 
 const pictures = (blocks: Block[]): Img[] => blocks.flatMap((b) => ('cards' in b ? b.cards.flatMap((c) => c.img.filter(isImg)) : []))
+const size = (i: Img) => Math.max(i.w, i.h)
+/** One or two pieces, or a few of which one has a long story: each gets the full width. */
+const roomy = (cards: Card[]) => cards.length < 3 || (cards.length < 7 && cards.some((c) => c.text.join('').length > 700))
 
-function card(c: Card, id: string, title: string, n: { at: number }, k: number, few: boolean): HTMLElement {
-  const shots = c.img.map((i) => {
-    if (!isImg(i)) return h('div', { class: 'missing' }, t(UI.noImage))
-    const at = n.at++
-    return h('a', { class: 'shot', href: `#/blatt/${id}/${at + 1}`, 'aria-label': t(UI.look) }, picture(i, c.text[0] ?? title, few))
+/** On the wall the work itself leads: pictures without words join the piece before them, the largest comes first. */
+function hang(blocks: Block[], id: string): Block[] {
+  const first = HANGING.get(id)
+  const rank = (i: Img | { missing: 1 }) => (isImg(i) ? (i.src === first ? 1e6 : size(i)) : 0)
+  return blocks.map((b) => {
+    if (!('cards' in b)) return b
+    const cards: Card[] = []
+    b.cards.forEach((c, k) => {
+      const last = cards.at(-1)
+      const alone = !c.text.length && (b.cards[k + 1]?.text.length ?? 1) > 0 && b.cards[k - 1]?.text.length
+      if (last && alone) last.img = [...last.img, ...c.img]
+      else cards.push({ ...c })
+    })
+    for (const c of cards) c.img = [...c.img].sort((x, y) => rank(y) - rank(x))
+    const lead = cards.findIndex((c) => c.img.some((i) => isImg(i) && i.src === first))
+    if (lead > 0) cards.unshift(...cards.splice(lead, 1))
+    return { cards }
+  })
+}
+async function pageOf(id: string): Promise<{ blocks: Block[]; place: Place }> {
+  const found = find(id)
+  const place = found ? sheetPlace(found.entry, found.cat) : 'counter'
+  const blocks = await loadPage(id)
+  return { place, blocks: place === 'wall' ? hang(blocks, id) : blocks }
+}
+
+interface Context { id: string; title: string; place: Place; at: number; k: number; originals: boolean }
+
+function card(c: Card, ctx: Context, wide: boolean, extra?: HTMLElement): HTMLElement {
+  const { id, title, place } = ctx
+  const shots = c.img.map((i, nth) => {
+    if (!isImg(i)) return h('div', { class: 'missing note' }, t(UI.noImage))
+    const at = ctx.at++
+    const pic = picture(i, c.text[0] ?? title, wide)
+    // Among the originals, small pictures show the printed comic, not a work of art.
+    const hangs = place === 'wall' && (nth === 0 || !ctx.originals) && (!ctx.originals || at === 0 || size(i) > 560)
+    return h('a', { class: hangs ? 'shot hangs' : 'shot', href: `#/blatt/${id}/${at + 1}`, 'aria-label': t(UI.look) }, hangs ? framed(pic, frameOf(id)) : pic)
   })
   const [head, ...rest] = c.text
   const isHead = head && head.length < 80
   const text = paragraphs(isHead ? rest : c.text)
   const more = c.img.filter(isImg).find((i) => i.more && find(i.more))?.more
   const img = c.img.find(isImg)
-  const wide = few || text.join('').length > 700
+  const k = ctx.k++
   return h('article', { class: wide ? 'card wide' : 'card' },
-    h('div', { class: 'shots' }, ...shots),
-    (c.text.length > 0 || more) && h('div', { class: 'words' },
+    shots.length > 0 && h('div', { class: `shots bay-${place}` }, ...shots),
+    (c.text.length > 0 || more || extra) && h('div', { class: 'words note' },
       isHead && h('h3', {}, head),
       ...text.map((l) => h('p', { class: /^(Preis|Price|P rice)\b/i.test(l) || /\d\s?€/.test(l) ? 'price' : '' }, ...line(l))),
       h('div', { class: 'row' },
         more && h('a', { class: 'more', href: `#/blatt/${more}` }, find(more)?.entry.title ?? ''),
-        c.text.length > 0 && bagButton({ key: `${id}:${k}`, title, detail: c.text.slice(0, 3).join(', '), img: img && thumb(img), page: id }))))
+        c.text.length > 0 && bagButton({ key: `${id}:${k}`, title, detail: c.text.slice(0, 3).join(', '), img: img && thumb(img), page: id })),
+      extra))
 }
-
-/** One or two pieces, or one with a long story: each gets the full width. */
-const roomy = (cards: Card[]) => cards.length < 3 || (cards.length < 7 && cards.some((c) => c.text.join('').length > 700))
 
 function table(rows: string[][]): HTMLElement {
   const cols = Math.max(...rows.map((r) => r.length))
@@ -117,31 +156,43 @@ function table(rows: string[][]): HTMLElement {
     h('table', {}, isHead && h('thead', {}, tr(rows[0], 'th')), h('tbody', {}, ...rows.slice(isHead ? 1 : 0).map((r) => tr(r, 'td')))))
 }
 
-export async function sheet(id: string): Promise<{ el: HTMLElement; images: Img[] }> {
+export async function sheet(id: string): Promise<HTMLElement> {
   const found = find(id)
-  const blocks = await loadPage(id)
+  const { blocks, place } = await pageOf(id)
   const title = found?.entry.title ?? id
-  const n = { at: 0 }
-  let k = 0
   const legal = found?.cat === 'legal'
-  const el = h('div', { class: `paper ${legal ? 'legal' : ''} ${found?.cat === 'originals' ? 'large' : ''}` }, ...blocks.map((b) => {
-    if ('cards' in b) return h('div', { class: 'cards' }, ...b.cards.map((c) => card(c, id, title, n, k++, roomy(b.cards) && c.text.length > 0)))
-    if ('rows' in b) return table(b.rows)
-    // The heading of the old page repeats the title above it.
-    const lines = b.text.filter((l) => l !== title && l !== 'Original Artwork')
-    return lines.length > 0 && h('div', { class: 'prose' }, ...paragraphs(lines).map((l) => h('p', {}, ...line(l))))
-  }))
+  const ctx: Context = { id, title, place, at: 0, k: 0, originals: found?.cat === 'originals' }
+  const parts: HTMLElement[] = []
+  for (let n = 0; n < blocks.length; n++) {
+    const b = blocks[n]
+    if ('cards' in b) {
+      const next = blocks[n + 1]
+      // A single cover followed by its stock list: they belong side by side.
+      const stock = b.cards.length === 1 && next && 'rows' in next ? next : undefined
+      if (stock) n++
+      const wide = !!stock || roomy(b.cards)
+      parts.push(h('div', { class: 'cards' }, ...b.cards.map((c) => card(c, ctx, wide && (c.text.length > 0 || !!stock), stock && table(stock.rows)))))
+    } else if ('rows' in b) parts.push(h('div', { class: 'note' }, table(b.rows)))
+    else {
+      // The heading of the old page repeats the title above it.
+      const lines = b.text.filter((l) => l.toLowerCase() !== title.toLowerCase() && l !== 'Original Artwork')
+      if (lines.length) parts.push(h('div', { class: 'prose note' }, ...paragraphs(lines).map((l) => h('p', {}, ...line(l)))))
+    }
+  }
+  const el = h('div', { class: `sheet-flow ${legal ? 'legal' : ''} ${ctx.originals ? 'large' : ''}` }, ...parts)
   if (legal) {
-    el.prepend(h('p', { class: 'intro' }, getLang() === 'de'
+    el.prepend(h('p', { class: 'note' }, getLang() === 'de'
       ? 'Dies ist eine Vorschau des neuen Auftritts. Sie liegt bei GitHub Pages; beim Aufruf verarbeitet GitHub Ihre IP-Adresse. Tasche, Sprache und Ton merkt sich nur Ihr eigenes Gerät. Die folgenden Texte stammen unverändert von www.jlcomicart.de.'
       : 'This is a preview of the new website. It is hosted on GitHub Pages, and GitHub processes your IP address when you visit. Bag, language and sound are remembered on your own device only. The German texts below are taken unchanged from www.jlcomicart.de.'))
   } else {
-    el.append(h('div', { class: 'row end' }, bagButton({ key: id, title, detail: '', img: found?.entry.cover && thumb(found.entry.cover), page: id })))
+    el.append(h('div', { class: 'row end note' },
+      bagButton({ key: id, title, detail: '', img: found?.entry.cover && thumb(found.entry.cover), page: id }),
+      found && INDEX[found.cat].length > 1 && h('a', { class: 'more', href: `#/regal/${found.cat}` }, t(CATS[found.cat].title))))
   }
-  return { el, images: pictures(blocks) }
+  return el
 }
 
-export const imagesOf = async (id: string): Promise<Img[]> => pictures(await loadPage(id))
+export const imagesOf = async (id: string): Promise<Img[]> => pictures((await pageOf(id)).blocks)
 
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss')
 let query = ''
@@ -183,11 +234,11 @@ export function searchPanel(): HTMLElement {
   }
   input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(run, 140) })
   if (query) void run()
-  return h('div', { class: 'paper' }, h('form', { class: 'find', onsubmit: (e: Event) => { e.preventDefault(); input.blur() } }, input), status, out)
+  return h('div', { class: 'paper note' }, h('form', { class: 'find', onsubmit: (e: Event) => { e.preventDefault(); input.blur() } }, input), status, out)
 }
 
 export function bagPanel(): HTMLElement {
-  const el = h('div', { class: 'paper' })
+  const el = h('div', { class: 'paper note' })
   const draw = () => {
     const items = bagItems()
     if (!items.length) { el.replaceChildren(h('p', { class: 'intro' }, t(UI.bagEmpty))); return }
