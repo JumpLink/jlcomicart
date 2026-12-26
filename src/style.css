@@ -146,6 +146,12 @@ h1:focus { outline: none; }
 .frame::after { content: ''; position: absolute; inset: 0; border: calc(var(--rail) * 1.99) solid transparent; border-image: url(/place/frame-gold.webp) 290 stretch; pointer-events: none; }
 .frame.carved::after { border-image-source: url(/place/frame-carved.webp); }
 .frame.walnut::after { border-image-source: url(/place/frame-walnut.webp); }
+/* The sheet lies behind the painted easel, whose tape holds its corners. The insets are printed by tools/furniture.py. */
+.frame.easel { display: block; width: min(100%, 640px); margin-inline: auto; padding: 0; aspect-ratio: 2734 / 3780; }
+.frame.easel::after { border: 0; background: url(/place/easel.webp) center / 100% 100% no-repeat; }
+.easel .mat { position: absolute; inset: 23.7% 4.8% 31.2% 5%; padding: 1.6%; box-shadow: none; }
+.easel .mat img { width: 100%; height: 100%; max-height: none; object-fit: contain; box-shadow: none; }
+.shot:has(.easel) { width: 100%; }
 .mat { position: relative; display: block; padding: clamp(10px, 1.8vw, 24px); background: #f4eddd; box-shadow: inset 0 0 14px rgb(70 45 20 / .5); }
 .mat img { display: block; max-width: 100%; width: auto; height: auto; max-height: min(620px, 72dvh); box-shadow: 0 0 0 1px rgb(60 40 20 / .5); }
 

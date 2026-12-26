@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Cut the frontal furniture paintings into tiles for the catalogue.
 
-Usage: furniture.py <folder with shelf.png cabinet.png frames.png wall.png counter.png drawer.png>
+Usage: furniture.py <folder with shelf.png cabinet.png frames.png wall.png counter.png drawer.png easel.png>
 A shelf becomes <name>-row (one compartment, repeats downwards), -top (cornice) and -bay (a compartment
 without the side posts). The -n versions leave out the middle, for narrow screens.
 """
 import sys
 from pathlib import Path
-from PIL import Image, ImageChops, ImageDraw, ImageEnhance
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 
 SRC = Path(sys.argv[1]); OUT = Path(__file__).resolve().parent.parent / 'public/place'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -57,3 +57,17 @@ for name, (x0, x1) in zip(('gold', 'carved', 'walnut'), [r for r in runs if r[1]
 save(Image.open(SRC / 'wall.png').convert('RGB'), 'wall', 2200, 78)
 save(Image.open(SRC / 'counter.png').convert('RGB'), 'counter', 2200, 78)
 save(Image.open(SRC / 'drawer.png').convert('RGB'), 'drawer', 2000, 80)
+
+# The easel: painted on magenta, the sheet on its board becomes a hole.
+im = Image.open(SRC / 'easel.png').convert('RGB')
+r, g, b = im.split()
+pink = ImageChops.subtract(ImageChops.darker(r, b), g)  # how much of the backdrop is in a pixel
+alpha = pink.point(lambda v: 255 - max(0, min(255, (v - 30) * 2)))
+im = Image.merge('RGB', (ImageChops.subtract(r, pink), g, ImageChops.subtract(b, pink)))
+grey = im.convert('L').point(lambda v: 255 if v > 196 else 0)
+ImageDraw.floodfill(grey, (im.width // 2, int(im.height * .45)), 128)
+sheet = grey.point(lambda v: 255 if v == 128 else 0).filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.MinFilter(9))
+im.putalpha(ImageChops.subtract(alpha, sheet))
+box = alpha.point(lambda v: 255 if v > 128 else 0).getbbox(); im = im.crop(box); s = sheet.crop(box).getbbox()
+print('easel', im.size, 'sheet inset %: top', *(round(v, 2) for v in (100 * s[1] / im.height, 100 - 100 * s[2] / im.width, 100 - 100 * s[3] / im.height, 100 * s[0] / im.width)))
+save(im, 'easel', 1300, 86)

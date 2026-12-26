@@ -125,7 +125,10 @@ function card(c: Card, ctx: Context, wide: boolean, extra?: HTMLElement): HTMLEl
     const pic = picture(i, c.text[0] ?? title, wide)
     // Among the originals, small pictures show the printed comic, not a work of art.
     const hangs = place === 'wall' && (nth === 0 || !ctx.originals) && (!ctx.originals || at === 0 || size(i) > 560)
-    return h('a', { class: hangs ? 'shot hangs' : 'shot', href: `#/blatt/${id}/${at + 1}`, 'aria-label': t(UI.look) }, hangs ? framed(pic, frameOf(id)) : pic)
+    // The easel holds one sheet; what else belongs to it hangs beside it.
+    const own = frameOf(id)
+    const frame = own === 'easel' && at > 0 ? 'walnut' : own
+    return h('a', { class: hangs ? 'shot hangs' : 'shot', href: `#/blatt/${id}/${at + 1}`, 'aria-label': t(UI.look) }, hangs ? framed(pic, frame) : pic)
   })
   const [head, ...rest] = c.text
   const isHead = head && head.length < 80

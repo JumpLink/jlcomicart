@@ -3,7 +3,7 @@ import { SCENES } from './scenes'
 
 /** What a catalogue page is shown on: the thing in the room it was opened from, seen from the front. */
 export type Place = 'shelf' | 'bookcase' | 'cabinet' | 'wall' | 'posters' | 'drawer' | 'counter'
-export type Frame = 'gold' | 'carved' | 'walnut'
+export type Frame = 'gold' | 'carved' | 'walnut' | 'easel'
 
 const OVERVIEW: Record<Cat, Place> = { comics: 'shelf', books: 'bookcase', figures: 'cabinet', originals: 'drawer', prints: 'wall', barks: 'counter', offers: 'counter', legal: 'counter' }
 const SHEET: Record<Cat, Place> = { ...OVERVIEW, originals: 'wall', barks: 'wall' }
@@ -20,6 +20,7 @@ export const sheetPlace = (entry: Entry, cat: Cat): Place => SPECIAL[entry.id] ?
 const PAINTED: Record<string, Frame> = {
   oartdonrosa: 'gold', wvanhorn: 'carved', oartjippes: 'walnut', romanoa: 'gold', oartvreiche: 'gold', oartvicar: 'gold',
   divsigndrucke: 'carved', barksarlithoshauptseite: 'gold', barksbiomain: 'gold', barksoriginalartmain: 'gold',
+  oartbudsagendorf: 'easel',
 }
 const ALL: Frame[] = ['gold', 'carved', 'walnut']
 export const frameOf = (id: string): Frame => PAINTED[id] ?? ALL[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % 3]

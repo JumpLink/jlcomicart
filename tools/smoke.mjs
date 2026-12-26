@@ -84,7 +84,7 @@ async function tour(name, options) {
 /** One picture of every kind of place in the catalogue. */
 async function places(name, options) {
   const { page, shot } = await open(name, options)
-  for (const hash of ['regal/comics', 'regal/books', 'regal/figures', 'regal/originals', 'regal/prints', 'regal/barks', 'blatt/wvanhorn', 'blatt/divsigndrucke', 'blatt/marvel', 'blatt/comicfiguren', 'blatt/barksarlithoshauptseite', 'blatt/poster', 'blatt/romanoa', 'blatt/kontaktmain']) {
+  for (const hash of ['regal/comics', 'regal/books', 'regal/figures', 'regal/originals', 'regal/prints', 'regal/barks', 'blatt/wvanhorn', 'blatt/divsigndrucke', 'blatt/marvel', 'blatt/comicfiguren', 'blatt/barksarlithoshauptseite', 'blatt/poster', 'blatt/romanoa', 'blatt/kontaktmain', 'blatt/oartbudsagendorf']) {
     await page.evaluate((x) => { location.hash = `#/${x}` }, hash)
     await page.waitForTimeout(650)
     if (await wide(page)) problems.push(`${name} ${hash}: scrolls sideways`)
