@@ -1,4 +1,4 @@
-import { find, full, thumb, type Img } from './data'
+import { find, full, thumb, titleOf, type Img } from './data'
 import { h, icon } from './dom'
 import { t, UI } from './i18n'
 import { isMarked, toggleMark, type Mark } from './marks'
@@ -17,36 +17,22 @@ export interface Piece {
   more?: string
 }
 
-/** The old pages broke their lines by hand. Put running text together again, keep short lines apart. */
-export function paragraphs(lines: string[]): string[] {
-  const out: string[] = []
-  let prev = ''
-  for (const l of lines) {
-    const flows = prev.length > 58 && !/[.:!?]$/.test(prev)
-    if (out.length && flows) out[out.length - 1] += ` ${l}`
-    else out.push(l)
-    prev = l
-  }
-  return out
-}
-
 const LINK = /(info@jlcomicart\.de)/gi
 export const line = (s: string) => s.split(LINK).map((p) => (p.toLowerCase() === 'info@jlcomicart.de' ? h('a', { href: `mailto:${p}` }, p) : p))
 
-const FACT = /^((?:[\p{L}.]+ ){0,2}?(?:Preis|Price|Format|Seitenformat|Size|Größe|Zustand|Auflage|Medium|Titel|Title|Nummer|Herausg\.|Herausgeber|Published|Storycode)(?: ?\/ ?\p{L}+\.?| \p{L}+)?)\s*:\s*(.*)$/iu
+const FACT = /^((?:[\p{L}.]+ ){0,2}?(?:Preis|Price|Format|Seitenformat|Size|Größe|Zustand|Condition|Auflage|Edition|Medium|Titel|Title|Nummer|Number|Herausg\.|Herausgeber|Publisher|Published|Storycode)(?: ?\/ ?\p{L}+\.?| \p{L}+)?)\s*:\s*(.*)$/iu
 const isPrice = (l: string) => /^(Preis|Price|P rice)\b/i.test(l) || /\d\s?€/.test(l)
-const isSold = (lines: string[]) => lines.some((l) => /^((Preis|Price)\s*:\s*)?verkauft\b/i.test(l)) && !lines.some((l) => /\d\s?€/.test(l))
+const isSold = (lines: string[]) => lines.some((l) => /^((Preis|Price)\s*:\s*)?(verkauft|sold)\b/i.test(l)) && !lines.some((l) => /\d\s?€/.test(l))
 
 /** Facts such as size and price as a small table, everything else as text. */
 export function details(lines: string[]): HTMLElement[] {
   const out: HTMLElement[] = []
-  const all = paragraphs(lines)
-  for (let n = 0; n < all.length; n++) {
-    const fact = FACT.exec(all[n])
+  for (let n = 0; n < lines.length; n++) {
+    const fact = FACT.exec(lines[n])
     // "Price :" with the answer on the next line.
-    const value = fact && (fact[2] || all[n + 1])
+    const value = fact && (fact[2] || lines[n + 1])
     if (!fact || !value || value.length > 90) {
-      out.push(h('p', { class: isPrice(all[n]) ? 'price' : '' }, ...line(all[n])))
+      out.push(h('p', { class: isPrice(lines[n]) ? 'price' : '' }, ...line(lines[n])))
       continue
     }
     if (!fact[2]) n++
@@ -60,6 +46,8 @@ export function details(lines: string[]): HTMLElement[] {
 /** The first line, if it can serve as a title. */
 export const headOf = (text: string[]): string | undefined =>
   text[0] && text[0].length < 80 && !/[:!]\s*$/.test(text[0]) && !FACT.test(text[0]) ? text[0] : undefined
+
+export const moreTitle = (id: string): string => { const f = find(id); return f ? titleOf(f.entry) : '' }
 
 export function markButton(item: Mark): HTMLElement {
   const b = h('button', { class: 'take', onclick: () => { toggleMark(item); draw() } })
@@ -97,7 +85,7 @@ function openInfo(p: Piece, closed: () => void): void {
       h('div', { class: 'row' },
         markButton(markOf(p)),
         p.at !== undefined && h('a', { class: 'more', href: `#/blatt/${p.page}/${p.at + 1}` }, t(UI.look)),
-        p.more && h('a', { class: 'more', href: `#/blatt/${p.more}` }, find(p.more)?.entry.title ?? ''))))
+        p.more && h('a', { class: 'more', href: `#/blatt/${p.more}` }, moreTitle(p.more)))))
   box.addEventListener('close', () => { box.remove(); closed() })
   document.querySelector('.layer')?.append(box)
   box.showModal()

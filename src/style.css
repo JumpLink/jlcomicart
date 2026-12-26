@@ -115,6 +115,15 @@ h1:focus { outline: none; }
 .head { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 16px; padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, calc((100vw - 1240px) / 2)) 10px; background: linear-gradient(#2a6149, var(--green) 30%, #163a2a); border-bottom: 3px solid var(--brass); box-shadow: 0 6px 16px rgb(0 0 0 / .45); color: var(--lamp); }
 .head h1 { flex: 1; min-width: 0; font-size: clamp(1.375rem, 1rem + 1.8vw, 2.125rem); overflow-wrap: anywhere; }
 .content { max-width: 1240px; margin: 0 auto; padding: 24px 16px calc(56px + var(--safe-b)); }
+/* DE | EN, on the street corner and on every fascia. */
+.languages { flex: none; display: flex; border: 1px solid var(--brass); border-radius: 22px; background: rgb(15 26 28 / .72); }
+.languages button { min-width: 44px; height: 42px; border-radius: 21px; color: var(--lamp); font: 700 .9375rem/1 var(--body); letter-spacing: .04em; }
+.languages button:hover { background: rgb(255 216 138 / .14); }
+.languages [aria-pressed=true] { background: var(--lamp); color: var(--ink); }
+.languages [aria-pressed=true]:hover { background: var(--lamp); }
+.corner { position: fixed; z-index: 5; top: calc(10px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); }
+.panel.again { animation: none; }
+@media (max-width: 480px) { .head { gap: 10px; } .languages button { min-width: 36px; } }
 /* All words are on the same cream paper. */
 .note { color: var(--ink); background: linear-gradient(#f8efd8, var(--paper)); border-radius: 3px; padding: 16px 20px; box-shadow: 0 3px 12px rgb(0 0 0 / .4); }
 .intro { width: fit-content; max-width: 65ch; margin: 0 auto 20px; font-size: 1.125rem; text-align: center; }

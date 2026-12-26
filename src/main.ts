@@ -3,9 +3,9 @@ import '@fontsource/alegreya-sans/400.css'
 import '@fontsource/alegreya-sans/700.css'
 import './style.css'
 import { CATS, imagesOf, marksPanel, overview, searchPanel, sheet, takeGoal } from './catalog'
-import { find, INDEX, type Cat } from './data'
+import { find, INDEX, titleOf, type Cat } from './data'
 import { h, icon } from './dom'
-import { getLang, setLang, t, UI } from './i18n'
+import { getLang, setLang, t, UI, type Lang } from './i18n'
 import { marks, onMarks } from './marks'
 import { isWall, overviewPlace, sheetPlace, type Place } from './places'
 import { SCENES, type Hotspot, type SceneId } from './scenes'
@@ -35,10 +35,13 @@ const stage = new Stage((spot) => {
 const layer = h('div', { class: 'layer' })
 const speech = h('div', { class: 'speech', 'aria-live': 'polite' })
 const bar = h('nav', { class: 'bar' })
-app.append(stage.el, speech, bar, layer)
+const corner = h('div', { class: 'corner' })
+app.append(stage.el, corner, speech, bar, layer)
 
 // ---- Speech -------------------------------------------------------------
+let node = ''
 function hush(): void {
+  node = ''
   speech.replaceChildren()
   speech.classList.remove('on')
 }
@@ -51,11 +54,14 @@ function speak(text: string, face?: 'keeper' | 'cat', choices: HTMLElement[] = [
   speech.classList.add('on')
 }
 function talk(id: string, focus = false): void {
-  const node = TALK[id]
-  speak(t(node.text), id === 'phone' ? undefined : 'keeper', node.choices.map((c) =>
-    c.href
-      ? h('a', { href: c.href, onclick: () => { if (c.href?.startsWith('#')) hush() } }, t(c.label))
-      : h('button', { onclick: () => (c.to ? talk(c.to, true) : hush()) }, t(c.label))))
+  const { text, choices } = TALK[id]
+  speak(t(text), id === 'phone' ? undefined : 'keeper', choices.map((c) => {
+    const href = typeof c.href === 'object' ? t(c.href) : c.href
+    return href
+      ? h('a', { href, onclick: () => { if (href.startsWith('#')) hush() } }, t(c.label))
+      : h('button', { onclick: () => (c.to ? talk(c.to, true) : hush()) }, t(c.label))
+  }))
+  node = id
   if (focus) speech.querySelector<HTMLElement>('.choices > *')?.focus({ preventScroll: true })
 }
 
@@ -92,23 +98,39 @@ function drawBar(): void {
     item('marks', () => { location.hash = '#/merkliste' }),
     item('hints', () => { closeMenu(); hush(); stage.hints() }),
     item('menu', (b) => openMenu(b,
-      h('button', { onclick: () => { setLang(getLang() === 'de' ? 'en' : 'de'); redraw() } }, t(UI.other)),
       h('button', { onclick: () => toggleSound() }, t(soundOn() ? UI.soundOff : UI.soundOn)),
       h('button', { onclick: (e: Event) => { e.stopPropagation(); talk('contact') } }, t(UI.contact)),
       h('a', { href: '#/blatt/kontaktmain' }, t(UI.legal)),
       h('a', { href: 'https://www.jlcomicart.de', target: '_blank', rel: 'noopener' }, t(UI.oldSite))), true))
 }
-function redraw(): void {
-  document.documentElement.lang = getLang()
-  hush()
-  drawBar()
-  stage.render()
-  panelKey = ''
+/** Both languages in sight, the current one lit. */
+const NAMES: Record<Lang, string> = { de: 'Deutsch', en: 'English' }
+const languages = (): HTMLElement =>
+  h('div', { class: 'languages', role: 'group', 'aria-label': t(UI.language) }, ...(Object.keys(NAMES) as Lang[]).map((l) =>
+    h('button', { lang: l, title: NAMES[l], 'aria-label': NAMES[l], 'aria-pressed': String(l === getLang()), onclick: () => speakIn(l) }, l.toUpperCase())))
+
+/** The other language for everything on the screen, without leaving the place where one stands. */
+function speakIn(l: Lang): void {
+  if (l === getLang()) return
+  const talking = node
+  setLang(l)
+  dress()
+  stage.render(true)
+  stale = !!panelKey
   void route()
+  if (talking) talk(talking)
+  if (!stale) corner.querySelector<HTMLElement>('[aria-pressed=true]')?.focus()
+}
+function dress(): void {
+  document.documentElement.lang = getLang()
+  corner.replaceChildren(languages())
+  drawBar()
 }
 
 // ---- Routes ---------------------------------------------------------------
 let panelKey = ''
+/** The open panel still shows the other language. */
+let stale = false
 let viewer: Viewer | undefined
 let returnTo: HTMLElement | null = null
 let here = ''
@@ -120,25 +142,28 @@ function closeLayer(): void {
   viewer = undefined
   panelKey = ''
   layer.replaceChildren()
-  for (const el of [stage.el, bar]) el.inert = false
+  for (const el of [stage.el, bar, corner]) el.inert = false
   returnTo?.focus({ preventScroll: true })
   returnTo = null
 }
 
 /** A catalogue sheet over the room. `up` is where closing leads. */
 async function panel(key: string, title: string, up: string, look: Place, body: () => HTMLElement | Promise<HTMLElement>): Promise<void> {
-  if (panelKey === key) return
+  if (panelKey === key && !stale) return
+  const again = panelKey === key
+  stale = false
   if (!panelKey) returnTo = document.activeElement instanceof HTMLElement ? document.activeElement : null
   const old = layer.querySelector('.panel')
+  const stop = again && old ? walkIn(old)?.stop : undefined
   if (old && panelKey) scrolls.set(panelKey, walkIn(old)?.strip.scrollLeft ?? old.scrollTop)
   panelKey = key
   const close = h('button', { class: 'round', 'aria-label': t(UI.close), 'data-close': true, onclick: () => { location.hash = up } }, icon('close'))
   const content = h('div', { class: 'content' }, h('p', { class: 'intro' }, t(UI.loading)))
-  const el = h('section', { class: `panel at-${look} in-${stage.scene ?? ''}${isWall(look) ? ' along' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
-    h('header', { class: 'head' }, h('h1', { tabindex: -1 }, title), close), content)
+  const el = h('section', { class: `panel${again ? ' again' : ''} at-${look} in-${stage.scene ?? ''}${isWall(look) ? ' along' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
+    h('header', { class: 'head' }, h('h1', { tabindex: -1 }, title), languages(), close), content)
   layer.replaceChildren(el)
-  for (const x of [stage.el, bar]) x.inert = true
-  el.querySelector('h1')?.focus({ preventScroll: true })
+  for (const x of [stage.el, bar, corner]) x.inert = true
+  el.querySelector<HTMLElement>(again ? '.languages [aria-pressed=true]' : 'h1')?.focus({ preventScroll: true })
   try {
     const b = await body()
     if (panelKey !== key) return
@@ -147,8 +172,9 @@ async function panel(key: string, title: string, up: string, look: Place, body: 
     const goal = takeGoal()
     if (walk) walk.strip.scrollLeft = scrolls.get(key) ?? 0
     else el.scrollTop = scrolls.get(key) ?? 0
+    if (stop !== undefined) walk?.stand(stop)
     if (goal !== undefined) walk?.to(goal)
-    el.querySelector<HTMLElement>('input')?.focus()
+    if (!again) el.querySelector<HTMLElement>('input')?.focus()
   } catch (err) {
     console.error(err)
     content.replaceChildren(h('p', { class: 'intro' }, t(UI.failed)))
@@ -196,9 +222,10 @@ async function route(): Promise<void> {
     // Closing leads back to where the page was opened, else to its shelf.
     if (previous && !previous.startsWith('#/blatt/')) opened.set(id, previous)
     const up = opened.get(id) ?? (entry.parent ? `#/blatt/${entry.parent}` : INDEX[cat].length > 1 ? `#/regal/${cat}` : `#/${home}`)
-    document.title = `${entry.title} · J.L. Comic Art`
-    const shown = panel(`blatt/${id}`, entry.title, up, sheetPlace(entry, cat), () => sheet(id))
-    if (shot) await look(id, entry.title, Number(shot) - 1)
+    const title = titleOf(entry)
+    document.title = `${title} · J.L. Comic Art`
+    const shown = panel(`blatt/${id}`, title, up, sheetPlace(entry, cat), () => sheet(id))
+    if (shot) await look(id, title, Number(shot) - 1)
     await shown
     // The wall behind the viewer keeps step with it.
     if (shot) walkIn(layer)?.to(Number(shot) - 1)
@@ -246,6 +273,5 @@ addEventListener('keydown', (e) => {
 stage.el.addEventListener('pointerdown', () => { closeMenu(); hush() })
 onMarks(drawBar)
 
-document.documentElement.lang = getLang()
-drawBar()
+dress()
 void route().then(() => { if (stage.scene === 'strasse' && !layer.childElementCount) stage.hints() })

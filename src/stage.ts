@@ -61,8 +61,10 @@ export class Stage {
     return `./scene/${SCENES[id].image}${tall > 850 ? '' : '-s'}.webp`
   }
 
-  render(): void {
+  /** `stay`: only the words change, the visitor keeps looking at the same spot. */
+  render(stay = false): void {
     if (!this.current) return
+    const seen = this.pan.scrollLeft
     const scene = SCENES[this.current]
     const src = this.src(this.current)
     this.room.className = 'room'
@@ -96,7 +98,7 @@ export class Stage {
     this.left.setAttribute('aria-label', t(UI.left))
     this.right.setAttribute('aria-label', t(UI.right))
     this.layout()
-    this.pan.scrollLeft = (this.room.offsetWidth * scene.focus) / 100 - this.pan.clientWidth / 2
+    this.pan.scrollLeft = stay ? seen : (this.room.offsetWidth * scene.focus) / 100 - this.pan.clientWidth / 2
     this.edges()
   }
 

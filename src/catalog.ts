@@ -1,15 +1,15 @@
-import { find, full, INDEX, isImg, loadPage, loadSearch, thumb, type Block, type Card, type Cat, type Entry, type Img } from './data'
+import { find, full, INDEX, isImg, loadPage, loadSearch, thumb, titleOf, type Block, type Card, type Cat, type Entry, type Img } from './data'
 import { h, icon } from './dom'
 import { getLang, t, UI, type Text } from './i18n'
-import { big, details, headOf, line, markButton, markOf, paragraphs, sign, type Piece } from './label'
-import { marks, toggleMark } from './marks'
+import { big, details, headOf, line, markButton, markOf, moreTitle, sign, type Piece } from './label'
+import { marks, toggleMark, type Mark } from './marks'
 import { frameOf, HANGING, isWall, overviewPlace, sheetPlace, type Place } from './places'
 import { Walk } from './walk'
 
 export const CATS: Record<Cat, { title: Text; intro: Text }> = {
   comics: {
     title: { de: 'Das Comicregal', en: 'The comic shelf' },
-    intro: { de: 'Von Asterix bis X-Men. Tippen Sie ein Heft an, dann sehen Sie, was davon da ist.', en: 'From Asterix to X-Men. Pick an issue to see what is in stock. The stock lists are in German.' },
+    intro: { de: 'Von Asterix bis X-Men. Tippen Sie ein Heft an, dann sehen Sie, was davon da ist.', en: 'From Asterix to X-Men. Pick an issue to see what is in stock.' },
   },
   originals: {
     title: { de: 'Der Planschrank: Originalzeichnungen', en: 'The plan chest: original drawings' },
@@ -50,14 +50,14 @@ export function overview(cat: Cat): HTMLElement {
   const place = overviewPlace(cat)
   if (isWall(place)) {
     const stops = INDEX[cat].map((e) => h('div', { class: 'hang' }, h('a', { class: 'piece', href: `#/blatt/${e.id}` },
-      framed(e.cover ? big(e.cover, '') : placeholder(e.title), frameOf(e.id)), h('span', { class: 'sign' }, h('span', {}, e.title)))))
+      framed(e.cover ? big(e.cover, '') : placeholder(titleOf(e)), frameOf(e.id)), h('span', { class: 'sign' }, h('span', {}, titleOf(e))))))
     return new Walk(stops, t(c.title), h('span', {}, t(c.intro))).el
   }
   const items = INDEX[cat].map((e: Entry) => {
     const pic = e.cover && picture(e.cover, '')
     return h('li', {}, h('a', { href: `#/blatt/${e.id}` },
-      pic ? h('span', { class: 'cover' }, pic) : placeholder(e.title),
-      h('span', { class: 'name' }, h('span', {}, e.title))))
+      pic ? h('span', { class: 'cover' }, pic) : placeholder(titleOf(e)),
+      h('span', { class: 'name' }, h('span', {}, titleOf(e)))))
   })
   return h('div', {}, t(c.intro) && h('p', { class: 'intro note' }, t(c.intro)), h('ul', { class: `all on-${place}` }, ...items))
 }
@@ -119,7 +119,7 @@ function stockCard(c: Card, ctx: Context, rows: string[][]): HTMLElement {
   return h('article', { class: 'card' },
     shots.length > 0 && goods(ctx.place, shots, 'one'),
     h('div', { class: 'words note' }, h('h3', {}, piece.title), ...details(piece.lines),
-      h('div', { class: 'row' }, piece.more && h('a', { class: 'more', href: `#/blatt/${piece.more}` }, find(piece.more)?.entry.title ?? ''), markButton(markOf(piece))),
+      h('div', { class: 'row' }, piece.more && h('a', { class: 'more', href: `#/blatt/${piece.more}` }, moreTitle(piece.more)), markButton(markOf(piece))),
       table(rows)))
 }
 const moreOf = (c: Card) => c.img.filter(isImg).find((i) => i.more && find(i.more))?.more
@@ -145,7 +145,7 @@ function gallery(blocks: Block[], ctx: Context): HTMLElement[] {
       if (used) about = []
       used = false
       if (works && lines.join('').length < 170) about = [...about, ...lines]
-      else (works && !stops.length ? intro : stops).push(notice(false, ...paragraphs(lines).map((l) => h('p', {}, ...line(l)))))
+      else (works && !stops.length ? intro : stops).push(notice(false, ...lines.map((l) => h('p', {}, ...line(l)))))
     } else {
       used = true
       for (const c of b.cards) {
@@ -177,7 +177,7 @@ function gallery(blocks: Block[], ctx: Context): HTMLElement[] {
 
 function table(rows: string[][]): HTMLElement {
   const cols = Math.max(...rows.map((r) => r.length))
-  const isHead = rows[0].some((c) => /^(Nummer|Titel|Preis|Zustand|Künstler)/.test(c)) && rows.length > 1
+  const isHead = rows[0].some((c) => /^(Nummer|Titel|Preis|Zustand|Künstler|Number|No\.|Issue|Title|Price|Condition|Artist)/.test(c)) && rows.length > 1
   const tr = (r: string[], tag: 'td' | 'th') => {
     const filled = r.filter(Boolean)
     if (filled.length === 1) return h('tr', {}, h(tag, { colspan: cols, class: 'whole' }, ...line(filled[0])))
@@ -188,12 +188,13 @@ function table(rows: string[][]): HTMLElement {
 }
 
 /** The heading of the old page repeats the title above it. */
-const ownLines = (text: string[], title: string) => text.filter((l) => l.toLowerCase() !== title.toLowerCase() && l !== 'Original Artwork')
+const letters = (s: string) => s.toLowerCase().replace(/[^\p{L}\d]/gu, '')
+const ownLines = (text: string[], title: string) => text.filter((l) => letters(l) !== letters(title) && !/^original(zeichnung(en)?| artwork| drawings?)$/i.test(l))
 
 export async function sheet(id: string): Promise<HTMLElement> {
   const found = find(id)
   const { blocks, place } = await pageOf(id)
-  const title = found?.entry.title ?? id
+  const title = found ? titleOf(found.entry) : id
   const legal = found?.cat === 'legal'
   const ctx: Context = { id, title, place, at: 0, k: 0, originals: found?.cat === 'originals' }
   const up = found && INDEX[found.cat].length > 1 && h('a', { class: 'all-of', href: `#/regal/${found.cat}` }, t(CATS[found.cat].title).split(': ').at(-1))
@@ -226,14 +227,14 @@ export async function sheet(id: string): Promise<HTMLElement> {
     else {
       const lines = ownLines(b.text, title)
       const long = !parts.length && lines.join('').length > 300 && blocks.some((x) => 'cards' in x)
-      if (lines.length) (long ? intro : parts).push(h('div', { class: 'prose note' }, ...paragraphs(lines).map((l) => h('p', {}, ...line(l)))))
+      if (lines.length) (long ? intro : parts).push(h('div', { class: 'prose note' }, ...lines.map((l) => h('p', {}, ...line(l)))))
     }
   }
   const el = h('div', { class: `sheet-flow ${legal ? 'legal' : ''}` }, ...parts)
   if (legal) {
     el.prepend(h('p', { class: 'note' }, getLang() === 'de'
-      ? 'Dies ist eine Vorschau des neuen Auftritts. Sie liegt bei GitHub Pages; beim Aufruf verarbeitet GitHub Ihre IP-Adresse. Merkliste, Sprache und Ton merkt sich nur Ihr eigenes Gerät. Die folgenden Texte stammen unverändert von www.jlcomicart.de.'
-      : 'This is a preview of the new website. It is hosted on GitHub Pages, and GitHub processes your IP address when you visit. Saved items, language and sound are remembered on your own device only. The German texts below are taken unchanged from www.jlcomicart.de.'))
+      ? 'Dies ist eine Vorschau des neuen Auftritts. Sie liegt bei GitHub Pages; beim Aufruf verarbeitet GitHub Ihre IP-Adresse. Merkliste, Sprache und Ton merkt sich nur Ihr eigenes Gerät. Die folgenden Texte stammen von www.jlcomicart.de.'
+      : 'This is a preview of the new website. It is hosted on GitHub Pages, and GitHub processes your IP address when you visit. Saved items, language and sound are remembered on your own device only. The texts below are a translation from www.jlcomicart.de for your convenience. Only the German version is legally binding.'))
   } else {
     el.append(h('div', { class: 'row end note' },
       markButton({ key: id, title, detail: '', img: found?.entry.cover && thumb(found.entry.cover), page: id }),
@@ -264,7 +265,7 @@ export function searchPanel(): HTMLElement {
     for (const [page, text, img] of data) {
       const f = find(page)
       if (!f || f.cat === 'legal') continue
-      const title = f.entry.title
+      const title = titleOf(f.entry)
       const hay = fold(`${title} ${text}`)
       if (!words.every((w) => hay.includes(w))) continue
       const inTitle = words.every((w) => fold(title).includes(w))
@@ -295,10 +296,25 @@ export function takeGoal(): number | undefined {
   return g
 }
 
-export function marksPanel(): HTMLElement {
+/** What was saved in one language is shown in the other: the words come from the page, not from the list. */
+async function inThisLanguage(m: Mark): Promise<Mark> {
+  const found = find(m.page)
+  if (!found) return m
+  const title = titleOf(found.entry)
+  if (m.key === m.page) return { ...m, title }
+  try {
+    const { blocks, place } = await pageOf(m.page)
+    const ctx: Context = { id: m.page, title, place, at: 0, k: 0, originals: false }
+    const own = blocks.flatMap((b) => ('cards' in b ? b.cards : [])).map((c) => shotsOf(c, ctx, []).piece).find((p) => p.key === m.key)
+    return own ? { ...markOf(own), at: m.at, img: m.img } : m
+  } catch { return m }
+}
+
+export async function marksPanel(): Promise<HTMLElement> {
   const el = h('div', { class: 'paper note' })
+  const words = new Map((await Promise.all(marks().map(inThisLanguage))).map((m) => [m.key, m]))
   const draw = () => {
-    const items = marks()
+    const items = marks().map((m) => words.get(m.key) ?? m)
     if (!items.length) { el.replaceChildren(h('p', { class: 'intro' }, t(UI.marksEmpty))); return }
     const body = t(UI.mailHello) + items.map((i) => `- ${i.title}${i.detail ? `: ${i.detail}` : ''}`).join('\n') + t(UI.mailBye)
     el.replaceChildren(

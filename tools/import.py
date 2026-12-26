@@ -2,7 +2,8 @@
 """Turn the crawled FrontPage pages of the old site into JSON and web-sized images.
 
 Usage: import.py <crawl-dir>   (crawl-dir holds pages/, img/)
-Output: public/data/<slug>.json, public/data/search.json, src/data/index.json, public/img/*.webp
+Output: content/<slug>.json, src/data/index.json, public/img/*.webp
+The pages still mix German and English. Run tools/languages.py build afterwards.
 """
 import json, os, re, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -12,7 +13,7 @@ from lxml import html
 from PIL import Image
 
 SRC = Path(sys.argv[1]); ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'public/data'; IMG = ROOT / 'public/img'
+OUT = ROOT / 'content'; IMG = ROOT / 'public/img'
 SKIP_IMG = re.compile(r'(arrow|email1|azblau|sumtext|Firmenlogo|a_erde|post\.gif)', re.I)
 
 # category -> pages. Comics and books are read from the old menu pages.
@@ -233,19 +234,9 @@ def headline(blocks):
     ls = [l for b in blocks for l in b.get('text', []) + [x for c in b.get('cards', []) for x in c['text']] + [x for r in b.get('rows', []) for x in r]]
     return next((l.split(' · ')[0].strip('" „“') for l in ls if 4 < len(l) < 90 and not re.search(r'Preis|Format|:$|^SA ', l)), None)
 
-def entries(pid, blocks):
-    """Search index: one entry per card, table row or line of text."""
-    for b in blocks:
-        for c in b.get('cards', []):
-            if c['text']:
-                i = next((i['src'] for i in c['img'] if 'src' in i), None)
-                yield [pid, ' · '.join(c['text'])[:400]] + ([i] if i else [])
-        for r in b.get('rows', []): yield [pid, ' · '.join(x for x in r if x)[:300]]
-        for l in b.get('text', []): yield [pid, l[:300]]
-
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True); IMG.mkdir(parents=True, exist_ok=True)
-    MENU.update(menu_titles()); index = {}; search = []
+    MENU.update(menu_titles()); index = {}
     MAINS.update(f for fs in CATS.values() for f in fs)
     # Frames and menus of the old site, not a detail of anything.
     MAINS.update(f.name for f in (SRC / 'pages').iterdir() if 'Main' in f.name or 'Inhalt' in f.name or re.search(r'<frameset', f.read_text(), re.I))
@@ -264,7 +255,6 @@ if __name__ == '__main__':
             ps = pics(blocks)
             cover = max(ps, key=lambda i: min(i['w'], 800) * min(i['h'], 800)) if ps else None
             (OUT / f'{pid}.json').write_text(json.dumps(blocks, ensure_ascii=False, separators=(',', ':')))
-            search.extend(entries(pid, blocks))
             index[cat].append({'id': pid, 'title': title_of(slug, blocks), 'n': len(ps), **({'cover': cover} if cover else {})})
     index['details'] = []
     done = set()
@@ -274,9 +264,7 @@ if __name__ == '__main__':
             blocks = page(slug)
             if not blocks: continue
             (OUT / f'{pid_of(slug)}.json').write_text(json.dumps(blocks, ensure_ascii=False, separators=(',', ':')))
-            search.extend(entries(pid_of(slug), blocks))
             index['details'].append({'id': pid_of(slug), 'title': headline(blocks) or title_of(slug, blocks), 'n': len(pics(blocks)), 'parent': DETAILS[slug]})
-    (OUT / 'search.json').write_text(json.dumps(search, ensure_ascii=False, separators=(',', ':')))
     (ROOT / 'src/data/index.json').write_text(json.dumps(index, ensure_ascii=False, indent=1))
     with ProcessPoolExecutor(4) as ex: list(ex.map(convert, used.items(), chunksize=16))
     for c, l in index.items(): print(c, len(l), [f"{x['title']}({x['n']})" for x in l][:100])

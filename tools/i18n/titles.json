@@ -1,0 +1,202 @@
+{
+ "oartdtdisney": {
+  "de": "Disney-Bilderbücher (1)",
+  "en": "Disney picture books (1)"
+ },
+ "oadtdisney2": {
+  "de": "Disney-Bilderbücher (2)",
+  "en": "Disney picture books (2)"
+ },
+ "oadtdisney3": {
+  "de": "Disney-Bilderbücher (3)",
+  "en": "Disney picture books (3)"
+ },
+ "romanoa": {
+  "de": "SOS-Romanhefte",
+  "en": "SOS pulp novels"
+ },
+ "oadivdisney": {
+  "de": "Unbekannter Duck-Zeichner",
+  "en": "Unknown Duck artist"
+ },
+ "oaconventionsketche": {
+  "de": "Convention-Sketche",
+  "en": "Convention sketches"
+ },
+ "oartdonmartin": {
+  "de": "Don Martin: Poster & Bücher",
+  "en": "Don Martin: posters & books"
+ },
+ "comicsmain": {
+  "de": "Comics von A bis Z",
+  "en": "Comics from A to Z"
+ },
+ "bluechertmain": {
+  "de": "Blüchert Verlag",
+  "en": "Blüchert Verlag (publisher)"
+ },
+ "disneybooks": {
+  "de": "Disney-Bilderbücher",
+  "en": "Disney picture books"
+ },
+ "mmbeilagen": {
+  "de": "Micky Maus Beilagen",
+  "en": "Micky Maus supplements"
+ },
+ "mmrepr": {
+  "de": "Micky Maus Reprint-Kassetten",
+  "en": "Micky Maus reprint box sets"
+ },
+ "mmsonderhefte": {
+  "de": "Micky Maus Sonderhefte",
+  "en": "Micky Maus special issues"
+ },
+ "sekundaerlit": {
+  "de": "Sekundärliteratur",
+  "en": "Books about comics"
+ },
+ "donrosacomics": {
+  "de": "Don Rosa Comics",
+  "en": "Don Rosa comics"
+ },
+ "bilderbuecher": {
+  "de": "Bilderbücher",
+  "en": "Picture books"
+ },
+ "biographien": {
+  "de": "Biographien",
+  "en": "Biographies"
+ },
+ "humor": {
+  "de": "Humor",
+  "en": "Humour"
+ },
+ "jugendbuecher": {
+  "de": "Jugendbücher",
+  "en": "Books for young readers"
+ },
+ "kunst": {
+  "de": "Kunst, Kultur, Geschichte",
+  "en": "Art, culture, history"
+ },
+ "maerchen": {
+  "de": "Märchen, Fabeln, Sagen",
+  "en": "Fairy tales, fables, legends"
+ },
+ "naturtechnik": {
+  "de": "Natur, Technik, Handwerk",
+  "en": "Nature, technology, crafts"
+ },
+ "popup": {
+  "de": "Pop-up-Bücher",
+  "en": "Pop-up books"
+ },
+ "reisebuecher": {
+  "de": "Reise und Norddeutschland",
+  "en": "Travel and northern Germany"
+ },
+ "romane": {
+  "de": "Romane",
+  "en": "Novels"
+ },
+ "sammelbilderalben": {
+  "de": "Sammelbilderalben",
+  "en": "Picture card albums"
+ },
+ "schulbuecher": {
+  "de": "Schulbücher",
+  "en": "School books"
+ },
+ "barksbiomain": {
+  "de": "Carl Barks: Biographie",
+  "en": "Carl Barks: biography"
+ },
+ "barksarlithoshauptseite": {
+  "de": "Another Rainbow: Lithographien",
+  "en": "Another Rainbow: lithographs"
+ },
+ "barksarmiinilithoshauptseite": {
+  "de": "Another Rainbow: Minilithos",
+  "en": "Another Rainbow: miniature lithographs"
+ },
+ "barkscomicsmain": {
+  "de": "Barks: Comics & Bücher",
+  "en": "Barks: comics & books"
+ },
+ "barksportfoliosmain": {
+  "de": "Portfolios",
+  "en": "Portfolios"
+ },
+ "barksfaksimilesmain": {
+  "de": "Faksimiles",
+  "en": "Facsimiles"
+ },
+ "barksdisneyserigraphsmain": {
+  "de": "Disney-Serigraphien",
+  "en": "Disney serigraphs"
+ },
+ "barksspecialsmain": {
+  "de": "Barks: Besonderheiten",
+  "en": "Barks: specials"
+ },
+ "barkspostermain": {
+  "de": "Barks: Poster",
+  "en": "Barks: posters"
+ },
+ "barksporzellanfiguren": {
+  "de": "Porzellanfiguren",
+  "en": "Porcelain figurines"
+ },
+ "barksbronzefiguren": {
+  "de": "Bronzefiguren",
+  "en": "Bronze figurines"
+ },
+ "divsigndrucke": {
+  "de": "Signierte Drucke",
+  "en": "Signed prints"
+ },
+ "poster": {
+  "de": "Comic- und Filmposter",
+  "en": "Comic and film posters"
+ },
+ "comicfiguren": {
+  "de": "Comicfiguren",
+  "en": "Comic figurines"
+ },
+ "pins": {
+  "de": "Pins, Anhänger, Buttons",
+  "en": "Pins, pendants, buttons"
+ },
+ "angebotdmmain": {
+  "de": "Sonderangebote",
+  "en": "Special offers"
+ },
+ "kontaktmain": {
+  "de": "Impressum, Versand, AGB, Datenschutz",
+  "en": "Legal notice, shipping, terms, privacy"
+ },
+ "madwilliams": {
+  "de": "Deutsches MAD",
+  "en": "German MAD"
+ },
+ "maddino": {
+  "de": "MAD-Hefte (Dino)",
+  "en": "MAD issues (Dino)"
+ },
+ "madtb": {
+  "de": "MAD Taschenbuch",
+  "en": "MAD paperbacks"
+ },
+ "barkskalender": {
+  "de": "Kalender mit Ölgemälden von Carl Barks",
+  "en": "Carl Barks oil painting calendar"
+ },
+ "cbsignposter": {
+  "de": "Barks-Cover",
+  "en": "Barks cover"
+ },
+ "sagambling": {
+  "de": "Sergio Aragonés: A Mad Look at Gambling",
+  "en": "Sergio Aragonés: A Mad Look at Gambling"
+ }
+}

@@ -1,6 +1,6 @@
 import type { Text } from './i18n'
 
-export interface Choice { label: Text; to?: string; href?: string }
+export interface Choice { label: Text; to?: string; href?: string | Text }
 export interface Node { text: Text; choices: Choice[] }
 
 const MAIL = 'mailto:info@jlcomicart.de'
@@ -51,7 +51,7 @@ export const TALK: Record<string, Node> = {
       en: 'Always welcome! We buy German and US comics, pop-up books, signed prints, original artwork, posters, portfolios and comic figurines. Above all anything by Carl Barks, MAD, Don Martin or Bud Sagendorf.',
     },
     choices: [
-      { label: { de: 'Per E-Mail anbieten', en: 'Offer by email' }, href: `${MAIL}?subject=${encodeURIComponent('Ankauf / We buy')}` },
+      { label: { de: 'Per E-Mail anbieten', en: 'Offer by email' }, href: { de: `${MAIL}?subject=Ankauf`, en: `${MAIL}?subject=Selling%20comics` } },
       { label: { de: 'Anrufen: 04721 554700', en: 'Call: +49 4721 554700' }, href: PHONE },
       more,
     ],
@@ -82,7 +82,7 @@ export const TALK: Record<string, Node> = {
     choices: [
       { label: { de: 'E-Mail schreiben: info@jlcomicart.de', en: 'Write an email: info@jlcomicart.de' }, href: MAIL },
       { label: { de: 'Anrufen: 04721 554700', en: 'Call: +49 4721 554700' }, href: PHONE },
-      { label: { de: 'Impressum lesen', en: 'Read the imprint' }, href: '#/blatt/kontaktmain' },
+      { label: { de: 'Impressum lesen', en: 'Read the legal notice' }, href: '#/blatt/kontaktmain' },
       bye,
     ],
   },

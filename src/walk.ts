@@ -49,6 +49,14 @@ export class Walk {
     if (s) this.go(this.place(s), smooth)
   }
 
+  /** The picture one stands before. In the other language the notices between them have another width. */
+  get stop(): number {
+    const { scrollLeft } = this.strip
+    const off = this.stops.map((s) => Math.abs(this.place(s) - scrollLeft))
+    return off.indexOf(Math.min(...off))
+  }
+  stand(n: number): void { if (this.stops[n]) this.go(this.place(this.stops[n]), false) }
+
   private go(left: number, smooth = true): void {
     if (Math.abs(left - this.strip.scrollLeft) < 1) return
     this.aim = left

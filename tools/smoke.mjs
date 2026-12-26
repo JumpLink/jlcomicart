@@ -135,6 +135,43 @@ async function sheets(ids) {
   await page.context().close()
 }
 
+/** The browser decides the language, the visitor can change it, and nobody reads both at once. */
+async function languages(name, options, locale, first) {
+  const { page, shot } = await open(name, { ...options, locale })
+  const other = first === 'de' ? 'en' : 'de'
+  const lang = () => page.evaluate(() => document.documentElement.lang)
+  const press = async (l) => { const b = page.locator(`.panel .languages [lang=${l}]`).or(page.locator('.corner:not([inert]) [lang=' + l + ']')).first(); await (options.hasTouch ? b.tap() : b.click()); await page.waitForTimeout(500) }
+  const words = () => page.locator('.panel').innerText()
+  check((await lang()) === first, `${name}: a browser in ${locale} gets ${await lang()}`)
+  await shot('strasse')
+  await page.evaluate(() => { location.hash = '#/blatt/oartdonrosa' }); await page.waitForSelector('.shot img'); await page.waitForTimeout(400)
+  await page.getByRole('button', { name: first === 'de' ? 'Nächstes Bild' : 'Next image' }).click(); await page.waitForTimeout(700)
+  const count = () => page.locator('.walk .count').innerText()
+  const stood = await count()
+  await page.locator('.sign').first().evaluate((b) => b.click()); await page.locator('.info .take').click()
+  const card = await page.locator('.info').innerText()
+  await page.keyboard.press('Escape'); await page.waitForTimeout(200)
+  await press(other)
+  check((await lang()) === other, `${name}: the switch does nothing`)
+  check((await count()) === stood, `${name}: the switch loses the place, ${stood} became ${await count()}`)
+  await page.locator('.sign').first().evaluate((b) => b.click())
+  const card2 = await page.locator('.info').innerText()
+  await page.keyboard.press('Escape'); await page.waitForTimeout(200)
+  const [de, en] = first === 'de' ? [card, card2] : [card2, card]
+  check(/auf Anfrage/.test(de) && !/on request/i.test(de), `${name}: German card: ${de.slice(0, 200)}`)
+  check(/on request/i.test(en) && !/Anfrage|Preis|Seite /.test(en), `${name}: English card: ${en.slice(0, 200)}`)
+  await page.evaluate(() => { location.hash = '#/merkliste' }); await page.waitForSelector('.hits li')
+  const saved = await words(); await press(first); await page.waitForSelector('.hits li')
+  check(saved !== await words() && (await page.locator('.hits small').innerText()) !== saved, `${name}: the saved list stays in the other language`)
+  await page.evaluate(() => { location.hash = '#/blatt/kontaktmain' }); await page.waitForSelector('.legal'); await page.waitForTimeout(300)
+  await page.evaluate(() => document.querySelector('.panel').scrollTo(0, 1200)); await press(other)
+  check((await page.evaluate(() => document.querySelector('.panel').scrollTop)) > 900, `${name}: the switch scrolls back to the top`)
+  await shot('recht')
+  await page.reload(); await page.waitForSelector('.legal')
+  check((await lang()) === other, `${name}: the choice is forgotten`)
+  await page.context().close()
+}
+
 const desktop = { viewport: { width: 1440, height: 900 } }
 const phone = { viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }
 const index = JSON.parse(readFileSync('src/data/index.json', 'utf8'))
@@ -143,6 +180,7 @@ const part = (n, of) => ids.filter((_, i) => i % of === n)
 await Promise.all([
   tour('desktop', desktop), places('desktop', desktop),
   tour('phone', phone), places('phone', phone),
+  languages('de', phone, 'de-AT', 'de'), languages('en', desktop, 'en-GB', 'en'), languages('fr', phone, 'fr-FR', 'en'),
   ...(given ? [] : [0, 1, 2].map((n) => sheets(part(n, 3)))),
 ])
 await browser.close()

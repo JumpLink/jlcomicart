@@ -1,11 +1,12 @@
 import indexJson from './data/index.json'
+import { getLang } from './i18n'
 
 export type Cat = 'originals' | 'comics' | 'books' | 'barks' | 'prints' | 'figures' | 'offers' | 'legal'
 export interface Img { src: string; w: number; h: number; more?: string }
 export interface Missing { missing: 1 }
 export interface Card { img: (Img | Missing)[]; text: string[] }
 export type Block = { cards: Card[] } | { rows: string[][] } | { text: string[] }
-export interface Entry { id: string; title: string; n: number; cover?: Img; parent?: string }
+export interface Entry { id: string; title: string; en?: string; n: number; cover?: Img; parent?: string }
 
 export const INDEX = indexJson as Record<Cat | 'details', Entry[]>
 
@@ -15,6 +16,7 @@ for (const entry of INDEX.details) {
   const parent = byId.get(entry.parent ?? '')
   if (parent && !byId.has(entry.id)) byId.set(entry.id, { entry, cat: parent.cat })
 }
+export const titleOf = (e: Entry): string => (getLang() === 'en' && e.en) || e.title
 export const find = (id: string) => byId.get(id)
 
 const cache = new Map<string, Promise<unknown>>()
@@ -30,8 +32,8 @@ function load<T>(file: string): Promise<T> {
   }
   return p as Promise<T>
 }
-export const loadPage = (id: string) => load<Block[]>(id)
-export const loadSearch = () => load<[page: string, text: string, img?: string][]>('search')
+export const loadPage = (id: string) => load<Block[]>(`${getLang()}/${id}`)
+export const loadSearch = () => load<[page: string, text: string, img?: string][]>(`${getLang()}/search`)
 
 export const isImg = (i: Img | Missing): i is Img => 'src' in i
 export const full = (src: string): string => `./img/${src}.webp`

@@ -98,7 +98,8 @@
     "src": "ka1a500",
     "w": 500,
     "h": 364
-   }
+   },
+   "en": "Disney picture books (1)"
   },
   {
    "id": "oadtdisney2",
@@ -108,7 +109,8 @@
     "src": "strolchi600",
     "w": 582,
     "h": 600
-   }
+   },
+   "en": "Disney picture books (2)"
   },
   {
    "id": "oadtdisney3",
@@ -118,7 +120,8 @@
     "src": "mmj7a600",
     "w": 835,
     "h": 600
-   }
+   },
+   "en": "Disney picture books (3)"
   },
   {
    "id": "oartgshelton",
@@ -231,7 +234,8 @@
     "src": "sos4oa1c700",
     "w": 514,
     "h": 700
-   }
+   },
+   "en": "SOS pulp novels"
   },
   {
    "id": "flattermann",
@@ -381,7 +385,8 @@
     "src": "cavazzanooa1a700",
     "w": 700,
     "h": 529
-   }
+   },
+   "en": "Convention sketches"
   },
   {
    "id": "oadivdisney",
@@ -391,7 +396,8 @@
     "src": "italduckoa1a999",
     "w": 663,
     "h": 999
-   }
+   },
+   "en": "Unknown Duck artist"
   },
   {
    "id": "oartdonmartin",
@@ -401,7 +407,8 @@
     "src": "completedonmartin2",
     "w": 500,
     "h": 500
-   }
+   },
+   "en": "Don Martin: posters & books"
   }
  ],
  "comics": [
@@ -413,7 +420,8 @@
     "src": "primo26a",
     "w": 714,
     "h": 999
-   }
+   },
+   "en": "Comics from A to Z"
   },
   {
    "id": "asterix",
@@ -458,7 +466,8 @@
     "src": "bambihc55a300",
     "w": 223,
     "h": 300
-   }
+   },
+   "en": "Blüchert Verlag (publisher)"
   },
   {
    "id": "bugsbunny",
@@ -542,13 +551,14 @@
   },
   {
    "id": "disneybooks",
-   "title": "Disney Bilderbücher",
+   "title": "Disney-Bilderbücher",
    "n": 28,
    "cover": {
     "src": "fyhf95a",
     "w": 500,
     "h": 342
-   }
+   },
+   "en": "Disney picture books"
   },
   {
    "id": "dduckklassikalben",
@@ -568,7 +578,8 @@
     "src": "drcollection1a",
     "w": 437,
     "h": 600
-   }
+   },
+   "en": "Don Rosa comics"
   },
   {
    "id": "eclibrary",
@@ -824,17 +835,19 @@
     "src": "mmblvt",
     "w": 500,
     "h": 208
-   }
+   },
+   "en": "Micky Maus supplements"
   },
   {
    "id": "mmrepr",
-   "title": "Micky Maus Reprint Kassetten",
+   "title": "Micky Maus Reprint-Kassetten",
    "n": 5,
    "cover": {
     "src": "mmrep1",
     "w": 526,
     "h": 555
-   }
+   },
+   "en": "Micky Maus reprint box sets"
   },
   {
    "id": "mmsonderhefte",
@@ -844,7 +857,8 @@
     "src": "mmsh18c400",
     "w": 506,
     "h": 400
-   }
+   },
+   "en": "Micky Maus special issues"
   },
   {
    "id": "mosaik",
@@ -954,7 +968,8 @@
   {
    "id": "sekundaerlit",
    "title": "Sekundärliteratur",
-   "n": 0
+   "n": 0,
+   "en": "Books about comics"
   },
   {
    "id": "saragones",
@@ -1146,7 +1161,8 @@
     "src": "meckichin300",
     "w": 401,
     "h": 300
-   }
+   },
+   "en": "Picture books"
   },
   {
    "id": "biographien",
@@ -1156,7 +1172,8 @@
     "src": "luther1a250",
     "w": 193,
     "h": 250
-   }
+   },
+   "en": "Biographies"
   },
   {
    "id": "humor",
@@ -1166,7 +1183,8 @@
     "src": "moerstier1a200",
     "w": 284,
     "h": 200
-   }
+   },
+   "en": "Humour"
   },
   {
    "id": "jugendbuecher",
@@ -1176,7 +1194,8 @@
     "src": "radieschen250",
     "w": 188,
     "h": 250
-   }
+   },
+   "en": "Books for young readers"
   },
   {
    "id": "kunst",
@@ -1186,7 +1205,8 @@
     "src": "sffilmbuch250",
     "w": 203,
     "h": 250
-   }
+   },
+   "en": "Art, culture, history"
   },
   {
    "id": "maerchen",
@@ -1196,7 +1216,8 @@
     "src": "zauberquell250",
     "w": 177,
     "h": 250
-   }
+   },
+   "en": "Fairy tales, fables, legends"
   },
   {
    "id": "naturtechnik",
@@ -1206,7 +1227,8 @@
     "src": "gigant-atom250",
     "w": 204,
     "h": 250
-   }
+   },
+   "en": "Nature, technology, crafts"
   },
   {
    "id": "popup",
@@ -1216,7 +1238,8 @@
     "src": "noah250",
     "w": 250,
     "h": 222
-   }
+   },
+   "en": "Pop-up books"
   },
   {
    "id": "reisebuecher",
@@ -1226,7 +1249,8 @@
     "src": "verdon1a200",
     "w": 291,
     "h": 200
-   }
+   },
+   "en": "Travel and northern Germany"
   },
   {
    "id": "romane",
@@ -1236,7 +1260,8 @@
     "src": "wrmickmacky300",
     "w": 210,
     "h": 300
-   }
+   },
+   "en": "Novels"
   },
   {
    "id": "sammelbilderalben",
@@ -1246,7 +1271,8 @@
     "src": "vwzduesenjaeger200",
     "w": 200,
     "h": 281
-   }
+   },
+   "en": "Picture card albums"
   },
   {
    "id": "schulbuecher",
@@ -1256,7 +1282,8 @@
     "src": "puu1a250",
     "w": 180,
     "h": 250
-   }
+   },
+   "en": "School books"
   }
  ],
  "barks": [
@@ -1268,40 +1295,44 @@
     "src": "barksportrat3",
     "w": 198,
     "h": 247
-   }
+   },
+   "en": "Carl Barks: biography"
   },
   {
    "id": "barksarlithoshauptseite",
-   "title": "Another Rainbow Lithographien",
+   "title": "Another Rainbow: Lithographien",
    "n": 39,
    "cover": {
     "src": "arl25h999",
     "w": 999,
     "h": 840,
     "more": "handsoff"
-   }
+   },
+   "en": "Another Rainbow: lithographs"
   },
   {
    "id": "barksarmiinilithoshauptseite",
-   "title": "Another Rainbow Minilithos",
+   "title": "Another Rainbow: Minilithos",
    "n": 45,
    "cover": {
     "src": "arml9c104a800",
     "w": 800,
     "h": 673,
     "more": "fasafari"
-   }
+   },
+   "en": "Another Rainbow: miniature lithographs"
   },
   {
    "id": "barkscomicsmain",
-   "title": "Barks Comics & Bücher",
+   "title": "Barks: Comics & Bücher",
    "n": 62,
    "cover": {
     "src": "garwin5a600",
     "w": 600,
     "h": 590,
     "more": "garvinbook"
-   }
+   },
+   "en": "Barks: comics & books"
   },
   {
    "id": "barksportfoliosmain",
@@ -1332,17 +1363,19 @@
     "src": "fs2klondikenugget1a700",
     "w": 507,
     "h": 700
-   }
+   },
+   "en": "Facsimiles"
   },
   {
    "id": "barksdisneyserigraphsmain",
-   "title": "Disney Serigraphien",
+   "title": "Disney-Serigraphien",
    "n": 6,
    "cover": {
     "src": "rfait700",
     "w": 700,
     "h": 560
-   }
+   },
+   "en": "Disney serigraphs"
   },
   {
    "id": "barksedition313main",
@@ -1357,23 +1390,25 @@
   },
   {
    "id": "barksspecialsmain",
-   "title": "Barks Specials",
+   "title": "Barks: Besonderheiten",
    "n": 18,
    "cover": {
     "src": "donaldkopf1a2000",
     "w": 1435,
     "h": 2000
-   }
+   },
+   "en": "Barks: specials"
   },
   {
    "id": "barkspostermain",
-   "title": "Barks Poster",
+   "title": "Barks: Poster",
    "n": 10,
    "cover": {
     "src": "arl1a800",
     "w": 632,
     "h": 800
-   }
+   },
+   "en": "Barks: posters"
   },
   {
    "id": "barksporzellanfiguren",
@@ -1383,7 +1418,8 @@
     "src": "dfadayf71j500",
     "w": 500,
     "h": 594
-   }
+   },
+   "en": "Porcelain figurines"
   },
   {
    "id": "barksbronzefiguren",
@@ -1393,7 +1429,8 @@
     "src": "sobv58b800",
     "w": 560,
     "h": 800
-   }
+   },
+   "en": "Bronze figurines"
   }
  ],
  "prints": [
@@ -1435,7 +1472,8 @@
     "src": "cavazzanodruck1a800",
     "w": 574,
     "h": 800
-   }
+   },
+   "en": "Signed prints"
   },
   {
    "id": "poster",
@@ -1445,7 +1483,8 @@
     "src": "entenhausenposter1a500",
     "w": 723,
     "h": 500
-   }
+   },
+   "en": "Comic and film posters"
   }
  ],
  "figures": [
@@ -1457,7 +1496,8 @@
     "src": "asterixfigur-kugel1a333",
     "w": 302,
     "h": 333
-   }
+   },
+   "en": "Comic figurines"
   },
   {
    "id": "pins",
@@ -1467,7 +1507,8 @@
     "src": "duckbutton1a",
     "w": 400,
     "h": 326
-   }
+   },
+   "en": "Pins, pendants, buttons"
   }
  ],
  "offers": [
@@ -1479,14 +1520,16 @@
     "src": "hucky-kon1a777",
     "w": 777,
     "h": 747
-   }
+   },
+   "en": "Special offers"
   }
  ],
  "legal": [
   {
    "id": "kontaktmain",
    "title": "Impressum, Versand, AGB, Datenschutz",
-   "n": 0
+   "n": 0,
+   "en": "Legal notice, shipping, terms, privacy"
   }
  ],
  "details": [
@@ -1522,27 +1565,30 @@
   },
   {
    "id": "sagambling",
-   "title": "SA a mad look at gambling",
+   "title": "Sergio Aragonés: A Mad Look at Gambling",
    "n": 3,
    "parent": "oartsaragones"
   },
   {
    "id": "madwilliams",
-   "title": "DEUTSCHES MAD",
+   "title": "Deutsches MAD",
    "n": 1,
-   "parent": "mad"
+   "parent": "mad",
+   "en": "German MAD"
   },
   {
    "id": "maddino",
-   "title": "Bei allen MAD Heften gilt eine MINDESTBESTELLSUMME von 30 €",
+   "title": "MAD-Hefte (Dino)",
    "n": 1,
-   "parent": "mad"
+   "parent": "mad",
+   "en": "MAD issues (Dino)"
   },
   {
    "id": "madtb",
    "title": "MAD Taschenbuch",
    "n": 0,
-   "parent": "mad"
+   "parent": "mad",
+   "en": "MAD paperbacks"
   },
   {
    "id": "sailing",
@@ -1864,15 +1910,17 @@
   },
   {
    "id": "barkskalender",
-   "title": "Carl Barks Oil Painting Calendar",
+   "title": "Kalender mit Ölgemälden von Carl Barks",
    "n": 26,
-   "parent": "barksspecialsmain"
+   "parent": "barksspecialsmain",
+   "en": "Carl Barks oil painting calendar"
   },
   {
    "id": "cbsignposter",
-   "title": "Barks Cover",
+   "title": "Barks-Cover",
    "n": 4,
-   "parent": "barkspostermain"
+   "parent": "barkspostermain",
+   "en": "Barks cover"
   },
   {
    "id": "aarfigur",

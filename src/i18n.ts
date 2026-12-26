@@ -3,7 +3,9 @@ export type Text = { de: string; en: string }
 
 const KEY = 'jlca-lang'
 const stored = localStorage.getItem(KEY)
-let lang: Lang = stored === 'de' || stored === 'en' ? stored : navigator.language.startsWith('de') ? 'de' : 'en'
+const isLang = (s?: string | null): s is Lang => s === 'de' || s === 'en'
+/** The visitor's own choice, else the first language of the browser that we speak, else English. */
+let lang: Lang = isLang(stored) ? stored : navigator.languages.map((l) => l.slice(0, 2).toLowerCase()).find(isLang) ?? 'en'
 
 export const getLang = (): Lang => lang
 export function setLang(l: Lang): void {
@@ -24,8 +26,8 @@ export const UI = {
   right: { de: 'Nach rechts schauen', en: 'Look right' },
   soundOn: { de: 'Ton einschalten', en: 'Turn sound on' },
   soundOff: { de: 'Ton ausschalten', en: 'Turn sound off' },
-  other: { de: 'English', en: 'Deutsch' },
-  legal: { de: 'Impressum, AGB, Datenschutz', en: 'Imprint, terms, privacy' },
+  language: { de: 'Sprache', en: 'Language' },
+  legal: { de: 'Impressum, AGB, Datenschutz', en: 'Legal notice, terms, privacy' },
   contact: { de: 'Kontakt', en: 'Contact' },
   oldSite: { de: 'Klassische Seite', en: 'Classic website' },
   mark: { de: 'Merken', en: 'Save' },
