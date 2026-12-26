@@ -1,0 +1,105 @@
+// Walks through the built site in Chrome, on a desktop and on a phone at the same time.
+// Usage: npm run build && npm test [-- <url>]   Screenshots go to shots/.
+import { mkdirSync, readFileSync } from 'node:fs'
+import { chromium } from 'playwright-core'
+import { preview } from 'vite'
+
+const given = process.argv[2]
+const server = given ? null : await preview({ preview: { port: 4179 } })
+const base = given ?? 'http://localhost:4179/'
+const problems = []
+mkdirSync('shots', { recursive: true })
+process.on('unhandledRejection', (e) => { console.log([...problems, String(e)].join('\n')); process.exit(1) })
+const browser = await chromium.launch({ channel: 'chrome' })
+const check = (ok, what) => { if (!ok) problems.push(what) }
+
+async function open(name, options) {
+  const page = await (await browser.newContext({ locale: 'de-DE', ...options })).newPage()
+  page.setDefaultTimeout(6000)
+  page.on('console', (m) => m.type() === 'error' && problems.push(`${name}: ${m.text()}`))
+  page.on('pageerror', (e) => problems.push(`${name}: ${e}`))
+  page.on('response', (r) => r.status() >= 400 && problems.push(`${name}: ${r.status()} ${r.url()}`))
+  await page.goto(base)
+  await page.waitForSelector('.painting')
+  await page.waitForTimeout(700)
+  const shot = (s) => page.screenshot({ path: `shots/${name}-${s}.png` })
+  const at = (hash) => page.waitForFunction((x) => location.hash === x, hash, { timeout: 5000 }).catch(() => problems.push(`${name}: expected ${hash}, got ${page.url()}`))
+  return { page, shot, at }
+}
+const broken = (page) => page.evaluate(() => [...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src))
+const wide = (page) => page.evaluate(() => document.querySelector('.panel')?.scrollWidth > innerWidth + 1)
+
+async function tour(name, options) {
+  const { page, shot, at } = await open(name, options)
+  const press = (label) => {
+    const l = page.getByRole('button', { name: label, exact: true })
+    return options.hasTouch ? l.tap() : l.click()
+  }
+  await shot('1-strasse')
+  await press('Laden betreten'); await at('#/laden'); await page.waitForTimeout(1300); await shot('2-laden')
+  await press('Mit dem Ladenbesitzer reden'); await page.waitForTimeout(300); await shot('3-gespraech')
+  await page.getByRole('button', { name: 'Gibt es diesen Laden wirklich?' }).click()
+  check((await page.locator('.said').innerText()).includes('Cuxhaven'), `${name}: the keeper does not answer`)
+  await page.locator('.balloon .round').click()
+  await press('Comics im Regal ansehen'); await at('#/regal/comics'); await page.waitForTimeout(700); await shot('4-regal')
+  check(!(await wide(page)), `${name}: shelf scrolls sideways`)
+  await page.locator('a[href="#/blatt/batman"]').click(); await at('#/blatt/batman'); await page.waitForSelector('table'); await page.waitForTimeout(400); await shot('5-batman')
+  check(!(await wide(page)), `${name}: sheet scrolls sideways`)
+  await page.goBack(); await page.goBack(); await at('#/laden'); await page.waitForTimeout(500)
+  await press('Zur Galerie der Originalzeichnungen'); await at('#/galerie'); await page.waitForTimeout(1300); await shot('6-galerie')
+  await press('Don Rosa ansehen'); await at('#/blatt/oartdonrosa'); await page.waitForSelector('.shot img'); await page.waitForTimeout(500); await shot('7-donrosa')
+  await page.locator('.card .take').first().click()
+  await page.locator('.shot').first().click(); await at('#/blatt/oartdonrosa/1'); await page.waitForTimeout(700); await shot('8-lupe')
+  const scale = () => page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('.sheet')).transform).a)
+  const box = await page.locator('.desk').boundingBox()
+  const cx = box.x + box.width / 2, cy = box.y + box.height / 2
+  if (options.hasTouch) {
+    const cdp = await page.context().newCDPSession(page)
+    const touch = (type, d) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: d ? [{ x: cx - d, y: cy, id: 1 }, { x: cx + d, y: cy, id: 2 }] : [] })
+    await touch('touchStart', 30); for (const d of [50, 70, 90]) await touch('touchMove', d); await touch('touchEnd')
+  } else { await page.mouse.move(cx, cy); await page.mouse.wheel(0, -400) }
+  await page.waitForTimeout(200)
+  check((await scale()) > 1.5, `${name}: zoom does not work (${await scale()})`)
+  await shot('9-zoom')
+  await page.getByRole('button', { name: 'Nächstes Bild' }).click(); await at('#/blatt/oartdonrosa/2')
+  await page.keyboard.press('Escape'); await at('#/blatt/oartdonrosa')
+  await page.goto(`${base}#/tasche`); await page.waitForTimeout(400); await shot('10-tasche')
+  check((await page.locator('.hits li').count()) === 1, `${name}: bag is empty`)
+  check(decodeURIComponent(await page.locator('.big').getAttribute('href')).includes('Don Rosa'), `${name}: mail lacks the item`)
+  await page.goto(`${base}#/suche`); await page.locator('input[type=search]').fill('popeye'); await page.waitForTimeout(900); await shot('11-suche')
+  check((await page.locator('.hits li').count()) > 2, `${name}: search finds nothing`)
+  await page.goto(`${base}#/barks`); await page.waitForTimeout(1200); await shot('12-barks')
+  if (options.hasTouch) {
+    const small = await page.evaluate(() => [...document.querySelectorAll('.spot,.bar button')].filter((b) => { const s = getComputedStyle(b, '::after'); const r = b.getBoundingClientRect(); return Math.max(r.width, parseFloat(s.width) || 0) < 44 || Math.max(r.height, parseFloat(s.height) || 0) < 44 }).map((b) => b.getAttribute('aria-label')))
+    check(!small.length, `${name}: too small for a finger: ${small}`)
+  }
+  for (const b of await broken(page)) problems.push(`${name}: broken picture ${b}`)
+  await page.context().close()
+}
+
+/** Every catalogue sheet once, split over a few tabs. */
+async function sheets(ids) {
+  const { page } = await open('sheets', { viewport: { width: 390, height: 844 } })
+  for (const id of ids) {
+    await page.evaluate((x) => { location.hash = `#/blatt/${x}` }, id)
+    await page.waitForSelector(`.paper`, { timeout: 5000 }).catch(() => problems.push(`${id}: no sheet`))
+    await page.waitForTimeout(110)
+    if (!(await page.locator('.paper').innerText().catch(() => '')).trim()) problems.push(`${id}: empty`)
+    if (await wide(page)) problems.push(`${id}: scrolls sideways`)
+    for (const b of await broken(page)) problems.push(`${id}: broken picture ${b}`)
+  }
+  await page.context().close()
+}
+
+const index = JSON.parse(readFileSync('src/data/index.json', 'utf8'))
+const ids = Object.values(index).flat().map((e) => e.id)
+const part = (n, of) => ids.filter((_, i) => i % of === n)
+await Promise.all([
+  tour('desktop', { viewport: { width: 1440, height: 900 } }),
+  tour('phone', { viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }),
+  ...(given ? [] : [0, 1, 2].map((n) => sheets(part(n, 3)))),
+])
+await browser.close()
+await server?.close()
+console.log(problems.length ? problems.join('\n') : `ok: two tours${given ? '' : `, ${ids.length} sheets`}`)
+process.exit(problems.length ? 1 : 0)

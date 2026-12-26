@@ -1,0 +1,1920 @@
+{
+ "originals": [
+  {
+   "id": "oartdonrosa",
+   "title": "Don Rosa",
+   "n": 6,
+   "cover": {
+    "src": "donrosatime3",
+    "w": 700,
+    "h": 960
+   }
+  },
+  {
+   "id": "oartjippes",
+   "title": "Daan Jippes",
+   "n": 2,
+   "cover": {
+    "src": "jippescover1a700",
+    "w": 658,
+    "h": 700
+   }
+  },
+  {
+   "id": "oartvreiche",
+   "title": "Volker Reiche",
+   "n": 7,
+   "cover": {
+    "src": "vreiche27-79d",
+    "w": 600,
+    "h": 856
+   }
+  },
+  {
+   "id": "wvanhorn",
+   "title": "William Van Horn",
+   "n": 3,
+   "cover": {
+    "src": "wvhornoa-pencilpage14a600",
+    "w": 449,
+    "h": 600
+   }
+  },
+  {
+   "id": "patrickblock",
+   "title": "Patrick Block",
+   "n": 1,
+   "cover": {
+    "src": "patrick-block-scrooge",
+    "w": 481,
+    "h": 640
+   }
+  },
+  {
+   "id": "barksoriginalartmain",
+   "title": "Carl Barks",
+   "n": 4,
+   "cover": {
+    "src": "kingcole6a800",
+    "w": 636,
+    "h": 800
+   }
+  },
+  {
+   "id": "oartvicar",
+   "title": "Vicar",
+   "n": 10,
+   "cover": {
+    "src": "oavicarstockcar2a999",
+    "w": 999,
+    "h": 1452
+   }
+  },
+  {
+   "id": "oartgilbao",
+   "title": "Antoni Gil-Bao",
+   "n": 9,
+   "cover": {
+    "src": "oagbwolftrap1a900",
+    "w": 618,
+    "h": 900
+   }
+  },
+  {
+   "id": "oartbranca",
+   "title": "Daniel Branca",
+   "n": 0
+  },
+  {
+   "id": "oartgonzales",
+   "title": "Gonzales",
+   "n": 0
+  },
+  {
+   "id": "oartdtdisney",
+   "title": "Disney-Bilderbücher (1)",
+   "n": 4,
+   "cover": {
+    "src": "ka1a500",
+    "w": 500,
+    "h": 364
+   }
+  },
+  {
+   "id": "oadtdisney2",
+   "title": "Disney-Bilderbücher (2)",
+   "n": 6,
+   "cover": {
+    "src": "strolchi600",
+    "w": 582,
+    "h": 600
+   }
+  },
+  {
+   "id": "oadtdisney3",
+   "title": "Disney-Bilderbücher (3)",
+   "n": 2,
+   "cover": {
+    "src": "mmj7a600",
+    "w": 835,
+    "h": 600
+   }
+  },
+  {
+   "id": "oartgshelton",
+   "title": "Gilbert Shelton",
+   "n": 2,
+   "cover": {
+    "src": "freakbros1",
+    "w": 900,
+    "h": 930
+   }
+  },
+  {
+   "id": "oatedrichards",
+   "title": "Ted Richards",
+   "n": 1,
+   "cover": {
+    "src": "40yearoldhippie900",
+    "w": 900,
+    "h": 594
+   }
+  },
+  {
+   "id": "oadm233",
+   "title": "Don Martin",
+   "n": 4,
+   "cover": {
+    "src": "diner233f1000",
+    "w": 719,
+    "h": 900
+   }
+  },
+  {
+   "id": "oadaveberg2",
+   "title": "David Berg: MAD #241",
+   "n": 5,
+   "cover": {
+    "src": "dberg241pge1819",
+    "w": 1152,
+    "h": 777,
+    "more": "oadbergls241p1819"
+   }
+  },
+  {
+   "id": "oadaveberg3",
+   "title": "David Berg: MAD #247",
+   "n": 8,
+   "cover": {
+    "src": "dbls247p18b700",
+    "w": 700,
+    "h": 908,
+    "more": "oadbergls247p18"
+   }
+  },
+  {
+   "id": "oartsaragones",
+   "title": "Sergio Aragonés",
+   "n": 5,
+   "cover": {
+    "src": "sagambling1a700",
+    "w": 700,
+    "h": 875,
+    "more": "sagambling"
+   }
+  },
+  {
+   "id": "oartjackrickard",
+   "title": "Jack Rickard",
+   "n": 2,
+   "cover": {
+    "src": "madjr1",
+    "w": 900,
+    "h": 642
+   }
+  },
+  {
+   "id": "oartbudsagendorf",
+   "title": "Bud Sagendorf",
+   "n": 2,
+   "cover": {
+    "src": "bssunday62b900",
+    "w": 900,
+    "h": 650
+   }
+  },
+  {
+   "id": "cyblondieoa",
+   "title": "Chic Young",
+   "n": 1,
+   "cover": {
+    "src": "dagwood1",
+    "w": 800,
+    "h": 249
+   }
+  },
+  {
+   "id": "hlmfdaily1",
+   "title": "Lank Leonard",
+   "n": 1,
+   "cover": {
+    "src": "mickeyfinn1",
+    "w": 800,
+    "h": 227
+   }
+  },
+  {
+   "id": "romanoa",
+   "title": "SOS-Romanhefte",
+   "n": 6,
+   "cover": {
+    "src": "sos4oa1c700",
+    "w": 514,
+    "h": 700
+   }
+  },
+  {
+   "id": "flattermann",
+   "title": "Wenzel & Kurt Kofron",
+   "n": 5,
+   "cover": {
+    "src": "flattermann3-s-22a777",
+    "w": 567,
+    "h": 777
+   }
+  },
+  {
+   "id": "paulioa",
+   "title": "Branco Karabajic: Pauli",
+   "n": 2,
+   "cover": {
+    "src": "paulioa-tauschgesch-fte1a700",
+    "w": 508,
+    "h": 700
+   }
+  },
+  {
+   "id": "oartulfk",
+   "title": "Ulf K.",
+   "n": 3,
+   "cover": {
+    "src": "ulfkbutton1a999",
+    "w": 727,
+    "h": 999
+   }
+  },
+  {
+   "id": "oartdmack",
+   "title": "David Mack",
+   "n": 9,
+   "cover": {
+    "src": "oadmackpge24a",
+    "w": 662,
+    "h": 1000
+   }
+  },
+  {
+   "id": "kellyjones",
+   "title": "Kelley Jones",
+   "n": 2,
+   "cover": {
+    "src": "kjonesmagneto19a",
+    "w": 665,
+    "h": 999
+   }
+  },
+  {
+   "id": "oartechan",
+   "title": "Ernie Chan",
+   "n": 1,
+   "cover": {
+    "src": "oaechan",
+    "w": 656,
+    "h": 1000
+   }
+  },
+  {
+   "id": "salbuscema",
+   "title": "Sal Buscema",
+   "n": 1,
+   "cover": {
+    "src": "oasalbuscemabatman999",
+    "w": 654,
+    "h": 999
+   }
+  },
+  {
+   "id": "oarbraun",
+   "title": "Russell Braun",
+   "n": 1,
+   "cover": {
+    "src": "rbraunswampt137p20a",
+    "w": 668,
+    "h": 999
+   }
+  },
+  {
+   "id": "edhannigan",
+   "title": "Ed Hannigan",
+   "n": 1,
+   "cover": {
+    "src": "hannigansm61p15a",
+    "w": 669,
+    "h": 999
+   }
+  },
+  {
+   "id": "oartelarsen",
+   "title": "Erik Larsen",
+   "n": 1,
+   "cover": {
+    "src": "oaelarsenams205a",
+    "w": 650,
+    "h": 999
+   }
+  },
+  {
+   "id": "oakeithgiffen",
+   "title": "Keith Giffen",
+   "n": 1,
+   "cover": {
+    "src": "giffenomeaga3p4a",
+    "w": 708,
+    "h": 999
+   }
+  },
+  {
+   "id": "oajbennett",
+   "title": "Joe Bennett",
+   "n": 1,
+   "cover": {
+    "src": "jbennettsmu16p18a",
+    "w": 653,
+    "h": 999
+   }
+  },
+  {
+   "id": "oaffosco",
+   "title": "Frank Fosco",
+   "n": 1,
+   "cover": {
+    "src": "oaffoscosteel999",
+    "w": 710,
+    "h": 999
+   }
+  },
+  {
+   "id": "oacadlard",
+   "title": "Charlie Adlard",
+   "n": 1,
+   "cover": {
+    "src": "cadlardys10p18a",
+    "w": 653,
+    "h": 999
+   }
+  },
+  {
+   "id": "oaconventionsketche",
+   "title": "Convention-Sketche",
+   "n": 4,
+   "cover": {
+    "src": "cavazzanooa1a700",
+    "w": 700,
+    "h": 529
+   }
+  },
+  {
+   "id": "oadivdisney",
+   "title": "Unbekannter Duck-Zeichner",
+   "n": 1,
+   "cover": {
+    "src": "italduckoa1a999",
+    "w": 663,
+    "h": 999
+   }
+  },
+  {
+   "id": "oartdonmartin",
+   "title": "Don Martin: Poster & Bücher",
+   "n": 4,
+   "cover": {
+    "src": "completedonmartin2",
+    "w": 500,
+    "h": 500
+   }
+  }
+ ],
+ "comics": [
+  {
+   "id": "comicsmain",
+   "title": "Comics von A bis Z",
+   "n": 42,
+   "cover": {
+    "src": "primo26a",
+    "w": 714,
+    "h": 999
+   }
+  },
+  {
+   "id": "asterix",
+   "title": "Asterix",
+   "n": 7,
+   "cover": {
+    "src": "asterixgb1a300",
+    "w": 300,
+    "h": 404
+   }
+  },
+  {
+   "id": "batman",
+   "title": "Batman",
+   "n": 3,
+   "cover": {
+    "src": "spvba1a200",
+    "w": 200,
+    "h": 312
+   }
+  },
+  {
+   "id": "bildabenteuer",
+   "title": "Bild Abenteuer",
+   "n": 1,
+   "cover": {
+    "src": "bildab10a200",
+    "w": 200,
+    "h": 284
+   }
+  },
+  {
+   "id": "blakemortimer",
+   "title": "Blake und Mortimer",
+   "n": 0
+  },
+  {
+   "id": "bluechertmain",
+   "title": "Blüchert Verlag",
+   "n": 64,
+   "cover": {
+    "src": "bambihc55a300",
+    "w": 223,
+    "h": 300
+   }
+  },
+  {
+   "id": "bugsbunny",
+   "title": "Bugs Bunny",
+   "n": 1,
+   "cover": {
+    "src": "bugsbunny1a200",
+    "w": 200,
+    "h": 298
+   }
+  },
+  {
+   "id": "buntewelt",
+   "title": "Bunte Welt",
+   "n": 1,
+   "cover": {
+    "src": "buntewelt200",
+    "w": 200,
+    "h": 286
+   }
+  },
+  {
+   "id": "burroughs",
+   "title": "The Edgar Rice Burroughs Library of Illustration",
+   "n": 2,
+   "cover": {
+    "src": "burroughs2",
+    "w": 303,
+    "h": 400
+   }
+  },
+  {
+   "id": "casper",
+   "title": "Casper der kleine Geist",
+   "n": 2,
+   "cover": {
+    "src": "casperkon2a999",
+    "w": 999,
+    "h": 944
+   }
+  },
+  {
+   "id": "comanche",
+   "title": "Comanche",
+   "n": 0
+  },
+  {
+   "id": "conancomics",
+   "title": "Conan",
+   "n": 3,
+   "cover": {
+    "src": "conankon400",
+    "w": 290,
+    "h": 400
+   }
+  },
+  {
+   "id": "dancooper",
+   "title": "Dan Cooper",
+   "n": 0
+  },
+  {
+   "id": "daredevil",
+   "title": "Daredevil",
+   "n": 3,
+   "cover": {
+    "src": "daredrep7a200",
+    "w": 200,
+    "h": 309
+   }
+  },
+  {
+   "id": "dccrossover",
+   "title": "DC Crossover",
+   "n": 2,
+   "cover": {
+    "src": "dcgmarvel1b200",
+    "w": 200,
+    "h": 309
+   }
+  },
+  {
+   "id": "disneybooks",
+   "title": "Disney Bilderbücher",
+   "n": 28,
+   "cover": {
+    "src": "fyhf95a",
+    "w": 500,
+    "h": 342
+   }
+  },
+  {
+   "id": "dduckklassikalben",
+   "title": "Donald Duck Klassik Album",
+   "n": 3,
+   "cover": {
+    "src": "klassikalbum1a300",
+    "w": 287,
+    "h": 392
+   }
+  },
+  {
+   "id": "donrosacomics",
+   "title": "Don Rosa Comics",
+   "n": 8,
+   "cover": {
+    "src": "drcollection1a",
+    "w": 437,
+    "h": 600
+   }
+  },
+  {
+   "id": "eclibrary",
+   "title": "EC Library",
+   "n": 48,
+   "cover": {
+    "src": "p300a",
+    "w": 300,
+    "h": 535
+   }
+  },
+  {
+   "id": "falk",
+   "title": "Falk",
+   "n": 2,
+   "cover": {
+    "src": "falkh28a400",
+    "w": 292,
+    "h": 400
+   }
+  },
+  {
+   "id": "familiefeuerstein",
+   "title": "Familie Feuerstein",
+   "n": 2,
+   "cover": {
+    "src": "ffeuersteintb1a300",
+    "w": 221,
+    "h": 300
+   }
+  },
+  {
+   "id": "fantavier",
+   "title": "Die Fantastischen Vier",
+   "n": 4,
+   "cover": {
+    "src": "fantavier52a200",
+    "w": 200,
+    "h": 308
+   }
+  },
+  {
+   "id": "felix",
+   "title": "Felix",
+   "n": 0
+  },
+  {
+   "id": "fernsehabenteuer",
+   "title": "Fernseh Abenteuer",
+   "n": 0
+  },
+  {
+   "id": "fixundfoxi",
+   "title": "Fix + Foxi",
+   "n": 0
+  },
+  {
+   "id": "flash",
+   "title": "Flash",
+   "n": 1,
+   "cover": {
+    "src": "flash1a200",
+    "w": 200,
+    "h": 306
+   }
+  },
+  {
+   "id": "frankenstein",
+   "title": "Frankenstein",
+   "n": 0
+  },
+  {
+   "id": "andrefranquin",
+   "title": "Andre Franquin",
+   "n": 0
+  },
+  {
+   "id": "gaston",
+   "title": "Gaston",
+   "n": 0
+  },
+  {
+   "id": "greenlantern",
+   "title": "Green Lantern",
+   "n": 5,
+   "cover": {
+    "src": "greenlsc1a200",
+    "w": 200,
+    "h": 308
+   }
+  },
+  {
+   "id": "grueneleuchte",
+   "title": "Grüne Leuchte",
+   "n": 1,
+   "cover": {
+    "src": "grueneleuchte1a200",
+    "w": 200,
+    "h": 297
+   }
+  },
+  {
+   "id": "helden",
+   "title": "Helden",
+   "n": 1,
+   "cover": {
+    "src": "helden1a200",
+    "w": 200,
+    "h": 308
+   }
+  },
+  {
+   "id": "hitcomics",
+   "title": "Hit Comics",
+   "n": 1,
+   "cover": {
+    "src": "hitcomics1a200",
+    "w": 200,
+    "h": 287
+   }
+  },
+  {
+   "id": "hitman",
+   "title": "Hitman",
+   "n": 2,
+   "cover": {
+    "src": "hitmansb1a200",
+    "w": 200,
+    "h": 308
+   }
+  },
+  {
+   "id": "hucky",
+   "title": "Hucky",
+   "n": 1,
+   "cover": {
+    "src": "hucky1a200",
+    "w": 200,
+    "h": 289
+   }
+  },
+  {
+   "id": "hulk",
+   "title": "Hulk",
+   "n": 1,
+   "cover": {
+    "src": "hulk1a200",
+    "w": 200,
+    "h": 289
+   }
+  },
+  {
+   "id": "illustrierteklassiker",
+   "title": "Illustrierte Klassiker",
+   "n": 0
+  },
+  {
+   "id": "isnogud",
+   "title": "Isnogud",
+   "n": 1,
+   "cover": {
+    "src": "isnogud1a200",
+    "w": 200,
+    "h": 268
+   }
+  },
+  {
+   "id": "jla",
+   "title": "JLA",
+   "n": 2,
+   "cover": {
+    "src": "jlasb1a200",
+    "w": 200,
+    "h": 306
+   }
+  },
+  {
+   "id": "johannpfiffikus",
+   "title": "Johann und Pfiffikus",
+   "n": 1,
+   "cover": {
+    "src": "johannpfiffikus1a200",
+    "w": 200,
+    "h": 269
+   }
+  },
+  {
+   "id": "kleinalbert",
+   "title": "Klein Albert",
+   "n": 0
+  },
+  {
+   "id": "leutnantblueberry",
+   "title": "Leutnant Blueberry",
+   "n": 0
+  },
+  {
+   "id": "luckyluke",
+   "title": "Lucky Luke",
+   "n": 0
+  },
+  {
+   "id": "mad",
+   "title": "MAD",
+   "n": 3,
+   "cover": {
+    "src": "madtb1a250",
+    "w": 144,
+    "h": 250,
+    "more": "madtb"
+   }
+  },
+  {
+   "id": "milomanara",
+   "title": "Milo Manara",
+   "n": 0
+  },
+  {
+   "id": "marvel",
+   "title": "Marvel",
+   "n": 25,
+   "cover": {
+    "src": "tosusrep1a200",
+    "w": 200,
+    "h": 313
+   }
+  },
+  {
+   "id": "michelvaillant",
+   "title": "Michel Vaillant",
+   "n": 0
+  },
+  {
+   "id": "mmausgb",
+   "title": "Micky Maus Gb.",
+   "n": 0
+  },
+  {
+   "id": "mickyvision",
+   "title": "Mickyvision",
+   "n": 15,
+   "cover": {
+    "src": "mv1a674a300",
+    "w": 209,
+    "h": 300
+   }
+  },
+  {
+   "id": "mmbeilagen",
+   "title": "Micky Maus Beilagen",
+   "n": 3,
+   "cover": {
+    "src": "mmblvt",
+    "w": 500,
+    "h": 208
+   }
+  },
+  {
+   "id": "mmrepr",
+   "title": "Micky Maus Reprint Kassetten",
+   "n": 5,
+   "cover": {
+    "src": "mmrep1",
+    "w": 526,
+    "h": 555
+   }
+  },
+  {
+   "id": "mmsonderhefte",
+   "title": "Micky Maus Sonderhefte",
+   "n": 9,
+   "cover": {
+    "src": "mmsh18c400",
+    "w": 506,
+    "h": 400
+   }
+  },
+  {
+   "id": "mosaik",
+   "title": "Mosaik",
+   "n": 2,
+   "cover": {
+    "src": "mosaik1a200",
+    "w": 200,
+    "h": 285
+   }
+  },
+  {
+   "id": "nick",
+   "title": "Nick",
+   "n": 2,
+   "cover": {
+    "src": "nicksc2a300",
+    "w": 217,
+    "h": 300
+   }
+  },
+  {
+   "id": "nickknatterton",
+   "title": "Nick Knatterton",
+   "n": 0
+  },
+  {
+   "id": "peanuts",
+   "title": "Peanuts / Snoopy",
+   "n": 1,
+   "cover": {
+    "src": "snoopywf300",
+    "w": 300,
+    "h": 188
+   }
+  },
+  {
+   "id": "popeye",
+   "title": "Popeye",
+   "n": 1,
+   "cover": {
+    "src": "popeyemoe1a200",
+    "w": 200,
+    "h": 288
+   }
+  },
+  {
+   "id": "eisenherz",
+   "title": "Prinz Eisenherz",
+   "n": 7,
+   "cover": {
+    "src": "pebadisch4a250",
+    "w": 190,
+    "h": 250
+   }
+  },
+  {
+   "id": "raecher",
+   "title": "Die Rächer",
+   "n": 2,
+   "cover": {
+    "src": "raecherw1a200",
+    "w": 200,
+    "h": 309
+   }
+  },
+  {
+   "id": "rcorben",
+   "title": "Richard Corben",
+   "n": 2,
+   "cover": {
+    "src": "ng1001a250",
+    "w": 188,
+    "h": 250
+   }
+  },
+  {
+   "id": "rickmaster",
+   "title": "Rick Master",
+   "n": 0
+  },
+  {
+   "id": "roterblitz",
+   "title": "Roter Blitz",
+   "n": 1,
+   "cover": {
+    "src": "roterblitz1a200",
+    "w": 200,
+    "h": 296
+   }
+  },
+  {
+   "id": "schluempfe",
+   "title": "Schlümpfe",
+   "n": 0
+  },
+  {
+   "id": "schwarzerwolf",
+   "title": "Schwarzer Wolf",
+   "n": 1,
+   "cover": {
+    "src": "schwarzerwolf1a200",
+    "w": 200,
+    "h": 295
+   }
+  },
+  {
+   "id": "sekundaerlit",
+   "title": "Sekundärliteratur",
+   "n": 0
+  },
+  {
+   "id": "saragones",
+   "title": "Sergio Aragones",
+   "n": 2,
+   "cover": {
+    "src": "sear2a200",
+    "w": 200,
+    "h": 309
+   }
+  },
+  {
+   "id": "paoloserpieri",
+   "title": "Paolo Serpieri",
+   "n": 0
+  },
+  {
+   "id": "gerhardseyfried",
+   "title": "Gerhard Seyfried",
+   "n": 1,
+   "cover": {
+    "src": "wsdaenden300",
+    "w": 194,
+    "h": 300
+   }
+  },
+  {
+   "id": "gilbertshelton",
+   "title": "Gilbert Shelton",
+   "n": 0
+  },
+  {
+   "id": "simpsons",
+   "title": "Simpsons",
+   "n": 5,
+   "cover": {
+    "src": "simpsonsb1a200",
+    "w": 200,
+    "h": 339
+   }
+  },
+  {
+   "id": "spinne",
+   "title": "Die Spinne/Spider-Man",
+   "n": 9,
+   "cover": {
+    "src": "spinnetb1a300",
+    "w": 216,
+    "h": 300
+   }
+  },
+  {
+   "id": "spirou",
+   "title": "Spirou & Fantasio",
+   "n": 5,
+   "cover": {
+    "src": "spirou4a200",
+    "w": 200,
+    "h": 273
+   }
+  },
+  {
+   "id": "startrek",
+   "title": "Star Trek",
+   "n": 2,
+   "cover": {
+    "src": "startrek1a200",
+    "w": 200,
+    "h": 303
+   }
+  },
+  {
+   "id": "storm",
+   "title": "Storm",
+   "n": 0
+  },
+  {
+   "id": "superboy",
+   "title": "Superboy",
+   "n": 1,
+   "cover": {
+    "src": "superboy1a200",
+    "w": 200,
+    "h": 298
+   }
+  },
+  {
+   "id": "superman",
+   "title": "Superman",
+   "n": 7,
+   "cover": {
+    "src": "suptb1a300",
+    "w": 212,
+    "h": 300
+   }
+  },
+  {
+   "id": "suskewiske",
+   "title": "Suske und Wiske",
+   "n": 0
+  },
+  {
+   "id": "tarzan",
+   "title": "Tarzan",
+   "n": 3,
+   "cover": {
+    "src": "korak39a200",
+    "w": 200,
+    "h": 288
+   }
+  },
+  {
+   "id": "tibor",
+   "title": "Tibor",
+   "n": 1,
+   "cover": {
+    "src": "tibor7a200",
+    "w": 200,
+    "h": 284
+   }
+  },
+  {
+   "id": "timstruppi",
+   "title": "Tim und Struppi",
+   "n": 0
+  },
+  {
+   "id": "tollstedonald",
+   "title": "Die Tollsten Geschichten von Donald Duck",
+   "n": 1,
+   "cover": {
+    "src": "tollstedonald1a200",
+    "w": 200,
+    "h": 299
+   }
+  },
+  {
+   "id": "tomundjerry",
+   "title": "Tom und Jerry",
+   "n": 1,
+   "cover": {
+    "src": "tujmoewig22a200",
+    "w": 200,
+    "h": 286
+   }
+  },
+  {
+   "id": "u-comix",
+   "title": "U-Comix",
+   "n": 0
+  },
+  {
+   "id": "winnetou",
+   "title": "Winnetou",
+   "n": 1,
+   "cover": {
+    "src": "winnetou31a200",
+    "w": 200,
+    "h": 286
+   }
+  },
+  {
+   "id": "wolverine",
+   "title": "Wolverine",
+   "n": 3,
+   "cover": {
+    "src": "wolverine1a200",
+    "w": 200,
+    "h": 307
+   }
+  },
+  {
+   "id": "xmen",
+   "title": "X-Men",
+   "n": 1,
+   "cover": {
+    "src": "xmen3a200",
+    "w": 200,
+    "h": 308
+   }
+  }
+ ],
+ "books": [
+  {
+   "id": "bilderbuecher",
+   "title": "Bilderbücher",
+   "n": 34,
+   "cover": {
+    "src": "meckichin300",
+    "w": 401,
+    "h": 300
+   }
+  },
+  {
+   "id": "biographien",
+   "title": "Biographien",
+   "n": 20,
+   "cover": {
+    "src": "luther1a250",
+    "w": 193,
+    "h": 250
+   }
+  },
+  {
+   "id": "humor",
+   "title": "Humor",
+   "n": 32,
+   "cover": {
+    "src": "moerstier1a200",
+    "w": 284,
+    "h": 200
+   }
+  },
+  {
+   "id": "jugendbuecher",
+   "title": "Jugendbücher",
+   "n": 39,
+   "cover": {
+    "src": "radieschen250",
+    "w": 188,
+    "h": 250
+   }
+  },
+  {
+   "id": "kunst",
+   "title": "Kunst, Kultur, Geschichte",
+   "n": 41,
+   "cover": {
+    "src": "sffilmbuch250",
+    "w": 203,
+    "h": 250
+   }
+  },
+  {
+   "id": "maerchen",
+   "title": "Märchen, Fabeln, Sagen",
+   "n": 9,
+   "cover": {
+    "src": "zauberquell250",
+    "w": 177,
+    "h": 250
+   }
+  },
+  {
+   "id": "naturtechnik",
+   "title": "Natur, Technik, Handwerk",
+   "n": 29,
+   "cover": {
+    "src": "gigant-atom250",
+    "w": 204,
+    "h": 250
+   }
+  },
+  {
+   "id": "popup",
+   "title": "Pop-up-Bücher",
+   "n": 17,
+   "cover": {
+    "src": "noah250",
+    "w": 250,
+    "h": 222
+   }
+  },
+  {
+   "id": "reisebuecher",
+   "title": "Reise und Norddeutschland",
+   "n": 35,
+   "cover": {
+    "src": "verdon1a200",
+    "w": 291,
+    "h": 200
+   }
+  },
+  {
+   "id": "romane",
+   "title": "Romane",
+   "n": 36,
+   "cover": {
+    "src": "wrmickmacky300",
+    "w": 210,
+    "h": 300
+   }
+  },
+  {
+   "id": "sammelbilderalben",
+   "title": "Sammelbilderalben",
+   "n": 5,
+   "cover": {
+    "src": "vwzduesenjaeger200",
+    "w": 200,
+    "h": 281
+   }
+  },
+  {
+   "id": "schulbuecher",
+   "title": "Schulbücher",
+   "n": 5,
+   "cover": {
+    "src": "puu1a250",
+    "w": 180,
+    "h": 250
+   }
+  }
+ ],
+ "barks": [
+  {
+   "id": "barksbiomain",
+   "title": "Carl Barks: Biographie",
+   "n": 1,
+   "cover": {
+    "src": "barksportrat3",
+    "w": 198,
+    "h": 247
+   }
+  },
+  {
+   "id": "barksarlithoshauptseite",
+   "title": "Another Rainbow Lithographien",
+   "n": 39,
+   "cover": {
+    "src": "arl25h999",
+    "w": 999,
+    "h": 840,
+    "more": "handsoff"
+   }
+  },
+  {
+   "id": "barksarmiinilithoshauptseite",
+   "title": "Another Rainbow Minilithos",
+   "n": 45,
+   "cover": {
+    "src": "arml9c104a800",
+    "w": 800,
+    "h": 673,
+    "more": "fasafari"
+   }
+  },
+  {
+   "id": "barkscomicsmain",
+   "title": "Barks Comics & Bücher",
+   "n": 62,
+   "cover": {
+    "src": "garwin5a600",
+    "w": 600,
+    "h": 590,
+    "more": "garvinbook"
+   }
+  },
+  {
+   "id": "barksportfoliosmain",
+   "title": "Portfolios",
+   "n": 64,
+   "cover": {
+    "src": "ps2coa700",
+    "w": 573,
+    "h": 700,
+    "more": "suitesii"
+   }
+  },
+  {
+   "id": "barksstudiomain",
+   "title": "Carl Barks Studio",
+   "n": 15,
+   "cover": {
+    "src": "fortunecookie600",
+    "w": 600,
+    "h": 472
+   }
+  },
+  {
+   "id": "barksfaksimilesmain",
+   "title": "Faksimiles",
+   "n": 5,
+   "cover": {
+    "src": "fs2klondikenugget1a700",
+    "w": 507,
+    "h": 700
+   }
+  },
+  {
+   "id": "barksdisneyserigraphsmain",
+   "title": "Disney Serigraphien",
+   "n": 6,
+   "cover": {
+    "src": "rfait700",
+    "w": 700,
+    "h": 560
+   }
+  },
+  {
+   "id": "barksedition313main",
+   "title": "Edition 313",
+   "n": 4,
+   "cover": {
+    "src": "sot280a",
+    "w": 609,
+    "h": 500,
+    "more": "sportot"
+   }
+  },
+  {
+   "id": "barksspecialsmain",
+   "title": "Barks Specials",
+   "n": 18,
+   "cover": {
+    "src": "donaldkopf1a2000",
+    "w": 1435,
+    "h": 2000
+   }
+  },
+  {
+   "id": "barkspostermain",
+   "title": "Barks Poster",
+   "n": 10,
+   "cover": {
+    "src": "arl1a800",
+    "w": 632,
+    "h": 800
+   }
+  },
+  {
+   "id": "barksporzellanfiguren",
+   "title": "Porzellanfiguren",
+   "n": 10,
+   "cover": {
+    "src": "dfadayf71j500",
+    "w": 500,
+    "h": 594
+   }
+  },
+  {
+   "id": "barksbronzefiguren",
+   "title": "Bronzefiguren",
+   "n": 11,
+   "cover": {
+    "src": "sobv58b800",
+    "w": 560,
+    "h": 800
+   }
+  }
+ ],
+ "prints": [
+  {
+   "id": "helnwein",
+   "title": "Gottfried Helnwein",
+   "n": 4,
+   "cover": {
+    "src": "helnweindoni408a2000",
+    "w": 1641,
+    "h": 2000
+   }
+  },
+  {
+   "id": "rovero",
+   "title": "Pierpaolo Rovero",
+   "n": 5,
+   "cover": {
+    "src": "rovero1a777",
+    "w": 579,
+    "h": 777
+   }
+  },
+  {
+   "id": "disneyfaprints",
+   "title": "Disney Fine Art Prints",
+   "n": 7,
+   "cover": {
+    "src": "avpk2",
+    "w": 400,
+    "h": 332
+   }
+  },
+  {
+   "id": "divsigndrucke",
+   "title": "Signierte Drucke",
+   "n": 3,
+   "cover": {
+    "src": "cavazzanodruck1a800",
+    "w": 574,
+    "h": 800
+   }
+  },
+  {
+   "id": "poster",
+   "title": "Comic- und Filmposter",
+   "n": 48,
+   "cover": {
+    "src": "entenhausenposter1a500",
+    "w": 723,
+    "h": 500
+   }
+  }
+ ],
+ "figures": [
+  {
+   "id": "comicfiguren",
+   "title": "Comicfiguren",
+   "n": 12,
+   "cover": {
+    "src": "asterixfigur-kugel1a333",
+    "w": 302,
+    "h": 333
+   }
+  },
+  {
+   "id": "pins",
+   "title": "Pins, Anhänger, Buttons",
+   "n": 9,
+   "cover": {
+    "src": "duckbutton1a",
+    "w": 400,
+    "h": 326
+   }
+  }
+ ],
+ "offers": [
+  {
+   "id": "angebotdmmain",
+   "title": "Sonderangebote",
+   "n": 2,
+   "cover": {
+    "src": "hucky-kon1a777",
+    "w": 777,
+    "h": 747
+   }
+  }
+ ],
+ "legal": [
+  {
+   "id": "kontaktmain",
+   "title": "Impressum, Versand, AGB, Datenschutz",
+   "n": 0
+  }
+ ],
+ "details": [
+  {
+   "id": "oadbergls241p1819",
+   "title": "David Berg",
+   "n": 2,
+   "parent": "oadaveberg2"
+  },
+  {
+   "id": "oadbergls241p20",
+   "title": "David Berg",
+   "n": 2,
+   "parent": "oadaveberg2"
+  },
+  {
+   "id": "oadbergls247p1415",
+   "title": "David Berg",
+   "n": 2,
+   "parent": "oadaveberg3"
+  },
+  {
+   "id": "oadbergls247p1617",
+   "title": "David Berg",
+   "n": 2,
+   "parent": "oadaveberg3"
+  },
+  {
+   "id": "oadbergls247p18",
+   "title": "David Berg",
+   "n": 2,
+   "parent": "oadaveberg3"
+  },
+  {
+   "id": "sagambling",
+   "title": "SA a mad look at gambling",
+   "n": 3,
+   "parent": "oartsaragones"
+  },
+  {
+   "id": "madwilliams",
+   "title": "DEUTSCHES MAD",
+   "n": 1,
+   "parent": "mad"
+  },
+  {
+   "id": "maddino",
+   "title": "Bei allen MAD Heften gilt eine MINDESTBESTELLSUMME von 30 €",
+   "n": 1,
+   "parent": "mad"
+  },
+  {
+   "id": "madtb",
+   "title": "MAD Taschenbuch",
+   "n": 0,
+   "parent": "mad"
+  },
+  {
+   "id": "sailing",
+   "title": "Sailing the Spanish Main",
+   "n": 2,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "eoriches",
+   "title": "An Embarrassment of Riches",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "tillddup",
+   "title": "Till Death Do Us Part",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "belchfra",
+   "title": "A 1934 Belchfire Runabout !",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "unclewc",
+   "title": "In Uncle Walt's Collectery",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "rettmi",
+   "title": "Return to Morgan's Island",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "afoulfd",
+   "title": "Afoul of the Flying Dutchman",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "ddadd",
+   "title": "Dubious Doings at Dismal Downs",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "firstnboc",
+   "title": "First National Bank of Cibola",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "trespwbv",
+   "title": "Trepassers will be Ventilated",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "tmoafs",
+   "title": "The Makings of a Fish Story",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "holidb",
+   "title": "Holiday in Duckburg",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "snowfun",
+   "title": "Snow Fun",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "mardigras",
+   "title": "Mardi Gras Before The Thaw",
+   "n": 4,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "dangdis",
+   "title": "Dangerous Discovery",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "thisdollar",
+   "title": "This Dollar saved my Life at Whitehorse",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "leavcare",
+   "title": "Leaving Their Cares Behind",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "alibaba",
+   "title": "In The Cave of Ali Baba",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "nospefo",
+   "title": "Nobody's Spending Fool",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "mlender",
+   "title": "The Money Lender",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "handsoff",
+   "title": "Hands off my Playthings",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "julyid",
+   "title": "July Fourth in Duckburg",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "liveitup",
+   "title": "Live it up Kid",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "beowulf",
+   "title": "King Beowulf",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "xerxes",
+   "title": "Xerxes and Harem",
+   "n": 1,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "damdaml",
+   "title": "Dam Disaster at Money Lake",
+   "n": 2,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "rettpa",
+   "title": "Return to Plain Awful",
+   "n": 3,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "aastropr",
+   "title": "An Astronomical Predicament",
+   "n": 2,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "stonegold",
+   "title": "The Stone That Turns All Metal Gold",
+   "n": 2,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "halloween",
+   "title": "Halloween in Duckburg",
+   "n": 2,
+   "parent": "barksarlithoshauptseite"
+  },
+  {
+   "id": "visitfu",
+   "title": "Visitor From Underground",
+   "n": 1,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "alanrain",
+   "title": "Always Another Rainbow",
+   "n": 1,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "blizton",
+   "title": "Blizzard Tonight",
+   "n": 1,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "pickshov",
+   "title": "Pick & Shovel Laborer",
+   "n": 1,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "sixyequa",
+   "title": "Sixty Years Quaking",
+   "n": 1,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "menmyths",
+   "title": "Menace out of the Myths",
+   "n": 1,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "fasafari",
+   "title": "Far Out Safari",
+   "n": 1,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "lavlace",
+   "title": "Lavender and Old Lace",
+   "n": 1,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "expert",
+   "title": "The Expert",
+   "n": 1,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "dudefad",
+   "title": "Dude for a Day",
+   "n": 1,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "flubdub",
+   "title": "Flubbity Dubbity Duffer",
+   "n": 1,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "christtri",
+   "title": "A Christmas Trimming",
+   "n": 1,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "luckon",
+   "title": "Luck of the North",
+   "n": 1,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "toff",
+   "title": "Time out for Fun",
+   "n": 3,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "hotdef",
+   "title": "A Hot Defense",
+   "n": 3,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "giftsfst",
+   "title": "Gifts for Shacktown",
+   "n": 2,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "gooseegg",
+   "title": "Goose Egg Nugget",
+   "n": 2,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "mengrotto",
+   "title": "Menace from the Grotto",
+   "n": 2,
+   "parent": "barksarmiinilithoshauptseite"
+  },
+  {
+   "id": "garvinbook",
+   "title": "Carl Barks : Paintings and Drawings 1966-1971",
+   "n": 14,
+   "parent": "barkscomicsmain"
+  },
+  {
+   "id": "suitesi",
+   "title": "LITHOGRAPHIC SUITE OF PRELIMINARY PAINTINGS by Carl Barks",
+   "n": 11,
+   "parent": "barksportfoliosmain"
+  },
+  {
+   "id": "suitesii",
+   "title": "LITHOGRAPHIC SUITE OF PRELIMINARY PAINTINGS by Carl Barks",
+   "n": 13,
+   "parent": "barksportfoliosmain"
+  },
+  {
+   "id": "goldenfl",
+   "title": "The Golden Fleece",
+   "n": 1,
+   "parent": "barksdisneyserigraphsmain"
+  },
+  {
+   "id": "sportot",
+   "title": "Sport of Tycoons",
+   "n": 1,
+   "parent": "barksedition313main"
+  },
+  {
+   "id": "barkskalender",
+   "title": "Carl Barks Oil Painting Calendar",
+   "n": 26,
+   "parent": "barksspecialsmain"
+  },
+  {
+   "id": "cbsignposter",
+   "title": "Barks Cover",
+   "n": 4,
+   "parent": "barkspostermain"
+  },
+  {
+   "id": "aarfigur",
+   "title": "Always Another Rainbow",
+   "n": 2,
+   "parent": "barksporzellanfiguren"
+  },
+  {
+   "id": "dfaday",
+   "title": "Dude for a Day",
+   "n": 0,
+   "parent": "barksporzellanfiguren"
+  },
+  {
+   "id": "p-slabfig",
+   "title": "Pick & Shovel Laborer",
+   "n": 1,
+   "parent": "barksporzellanfiguren"
+  },
+  {
+   "id": "60yqfigur",
+   "title": "Sixty Years Quacking",
+   "n": 1,
+   "parent": "barksporzellanfiguren"
+  },
+  {
+   "id": "quintscrofig",
+   "title": "The Quintessential Uncle Scrooge",
+   "n": 0,
+   "parent": "barksporzellanfiguren"
+  },
+  {
+   "id": "lavlacefig",
+   "title": "Lavender & Old Lace",
+   "n": 0,
+   "parent": "barksporzellanfiguren"
+  },
+  {
+   "id": "expertfig",
+   "title": "The Expert",
+   "n": 0,
+   "parent": "barksporzellanfiguren"
+  }
+ ]
+}
