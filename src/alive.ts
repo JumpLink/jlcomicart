@@ -148,7 +148,7 @@ export class Alive {
       h('i', { class: kind, style: `left:${x}%;top:${y}%;--n:${n + k * .37};--k:${k / each}` })))
     const clock = f.clock && this.clock(...f.clock)
     this.wake()
-    return [this.canvas, ...small('smoke', f.smoke, 4), ...small('spark', f.spark), ...small('dust', f.dust, 5), ...small('gleam', f.gleam), ...(clock ? [clock] : [])]
+    return [this.canvas, ...small('smoke', f.smoke, 11), ...small('spark', f.spark), ...small('dust', f.dust, 5), ...small('gleam', f.gleam), ...(clock ? [clock] : [])]
   }
 
   resize(): void {
